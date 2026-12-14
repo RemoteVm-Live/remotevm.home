@@ -21,12 +21,16 @@ if (menuToggle && mobileMenu && closeMenuBtn && menuOverlay) {
     const openMenu = () => {
         mobileMenu.classList.add('active');
         menuOverlay.classList.add('active');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        menuToggle.setAttribute('aria-label', 'بستن منو');
         document.body.style.overflow = 'hidden';
     };
 
     const closeMenu = () => {
         mobileMenu.classList.remove('active');
         menuOverlay.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'باز کردن منو');
         document.body.style.overflow = '';
     };
 
@@ -508,3 +512,21 @@ window.addEventListener('message', (event) => {
 
 // Initial status
 statusIndicator.classList.add('status-inactive');
+
+// Homepage product carousel controls: manual interaction only, with no autoplay.
+(() => {
+    const track = document.getElementById('homeProductsTrack');
+    if (!track) return;
+    const scrollTrack = (direction) => {
+        const card = track.querySelector('.home-product-card');
+        const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
+        track.scrollBy({
+            left: direction === 'next' ? -step : step,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
+    };
+    const previous = document.querySelector('[data-home-products-prev]');
+    const next = document.querySelector('[data-home-products-next]');
+    if (previous) previous.addEventListener('click', () => scrollTrack('previous'));
+    if (next) next.addEventListener('click', () => scrollTrack('next'));
+})();
