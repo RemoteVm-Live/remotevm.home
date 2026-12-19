@@ -430,6 +430,7 @@
       function setMenu(open) {
         toggle.setAttribute('aria-expanded', String(open));
         panel.setAttribute('aria-hidden', String(!open));
+        panel.inert = !open;
         panel.classList.toggle('open', open);
         backdrop.hidden = !open;
         backdrop.classList.toggle('open', open);
@@ -442,7 +443,15 @@
       backdrop.addEventListener('click', () => setMenu(false));
       links.forEach(link => link.addEventListener('click', () => setMenu(false)));
       document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setMenu(false);
+        if (toggle.getAttribute('aria-expanded') !== 'true') return;
+        if (event.key === 'Escape') { setMenu(false); return; }
+        if (event.key === 'Tab') {
+          const focusable = [...panel.querySelectorAll('a, button')].filter(el => !el.disabled);
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
       });
 
       const lightbox = document.getElementById('lightbox');
