@@ -278,7 +278,7 @@ function setConnectionFailure(code, message) {
 
 function evaluateMediaConnection() {
     const mediaReady = isConference
-        ? (connectionState.pushConnected && connectionState.viewConnected)
+        ? (connectionState.pushConnected || connectionState.viewConnected)
         : connectionState.pushConnected;
 
     const roomReady = !isConference || connectionState.roomJoined;
@@ -608,7 +608,7 @@ window.addEventListener('message', (event) => {
                     }
 
                     const expectedMediaStillAvailable = isConference
-                        ? (connectionState.pushConnected && connectionState.viewConnected)
+                        ? (connectionState.pushConnected || connectionState.viewConnected)
                         : connectionState.pushConnected;
 
                     if (!data.value && connectionState.mediaConnected && !expectedMediaStillAvailable) {
