@@ -795,10 +795,7 @@
                 aspect-ratio: 9 / 16;
                 max-height: 90vh;
             }
-            iframe {
-                transform: scale(0.8);
-                transform-origin: center;
-            }
+            /* Keep the VDO.Ninja viewport at its native dimensions on mobile. */
         }
         input[type="range"] {
             -webkit-appearance: none;
