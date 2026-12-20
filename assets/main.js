@@ -281,7 +281,8 @@ function evaluateMediaConnection() {
         ? (connectionState.pushConnected || connectionState.viewConnected)
         : connectionState.pushConnected;
 
-    if (!connectionState.roomJoined || !mediaReady || connectionState.connectionFailed) return;
+    const roomReady = !isConference || connectionState.roomJoined;
+    if (!roomReady || !mediaReady || connectionState.connectionFailed) return;
 
     connectionState.mediaConnected = true;
     clearConnectionTimers();
@@ -318,11 +319,19 @@ function setupIframeLoadHandler() {
         setLoadingStatus('سرویس بارگذاری شد؛ در حال ورود به اتاق…');
         if (connectionTimers.iframe) clearTimeout(connectionTimers.iframe);
         connectionTimers.iframe = null;
-        connectionTimers.room = setTimeout(() => {
-            if (attempt === connectionAttempt && !connectionState.roomJoined) {
-                setConnectionFailure('ROOM_JOIN_TIMEOUT', 'ورود به اتاق در زمان مقرر تأیید نشد.');
-            }
-        }, 30000);
+        if (isConference && !connectionState.roomJoined) {
+            connectionTimers.room = setTimeout(() => {
+                if (attempt === connectionAttempt && !connectionState.roomJoined) {
+                    setConnectionFailure('ROOM_JOIN_TIMEOUT', 'ورود به اتاق در زمان مقرر تأیید نشد.');
+                }
+            }, 30000);
+        } else if (!isConference && !connectionState.mediaConnected) {
+            connectionTimers.media = setTimeout(() => {
+                if (attempt === connectionAttempt && !connectionState.mediaConnected) {
+                    setConnectionFailure('PUSH_CONNECTION_TIMEOUT', 'اتصال رسانه ارسالی تأیید نشد.');
+                }
+            }, 45000);
+        }
     };
 
     connectionTimers.iframe = setTimeout(() => {
