@@ -241,31 +241,94 @@ let baseInviteUrl = '';
 let baseIframeUrl = '';
 let isIframeLoaded = false;
 let isMuted = false;
-let loadingTimer = null;
+let connectionState = {
+    iframeLoaded: false,
+    roomJoined: false,
+    pushConnected: false,
+    viewConnected: false,
+    mediaConnected: false,
+    connectionFailed: false
+};
+let connectionTimers = { iframe: null, room: null, media: null };
+let connectionAttempt = 0;
+
+function clearConnectionTimers() {
+    Object.values(connectionTimers).forEach(timer => {
+        if (timer) clearTimeout(timer);
+    });
+    connectionTimers = { iframe: null, room: null, media: null };
+}
+
+function setLoadingStatus(message) {
+    const status = document.getElementById('loadingStatus');
+    if (status) status.textContent = message;
+}
+
+function setConnectionFailure(code, message) {
+    if (connectionState.connectionFailed || connectionState.mediaConnected) return;
+    connectionState.connectionFailed = true;
+    clearConnectionTimers();
+    loadingOverlay.classList.add('hidden');
+    statusIndicator.classList.remove('status-active');
+    statusIndicator.classList.add('status-inactive');
+    errorMessage.textContent = `${message} [${code}] برای تلاش مجدد «ریست اتصال» را انتخاب کنید.`;
+    errorMessage.classList.remove('hidden');
+    console.error('[RemoteVM call]', code, message, connectionState);
+}
+
+function evaluateMediaConnection() {
+    const mediaReady = isConference
+        ? (connectionState.pushConnected || connectionState.viewConnected)
+        : connectionState.pushConnected;
+
+    if (!connectionState.roomJoined || !mediaReady || connectionState.connectionFailed) return;
+
+    connectionState.mediaConnected = true;
+    clearConnectionTimers();
+    loadingOverlay.classList.add('hidden');
+    errorMessage.classList.add('hidden');
+    statusIndicator.classList.remove('status-inactive');
+    statusIndicator.classList.add('status-active');
+    setLoadingStatus('ارتباط رسانه‌ای برقرار شد');
+    console.info('[RemoteVM call] MEDIA_CONNECTED', connectionState);
+}
 
 function setupIframeLoadHandler() {
-    if (loadingTimer) {
-        clearTimeout(loadingTimer);
-        loadingTimer = null;
-    }
-    vdoFrame.onload = null;
-    vdoFrame.onload = function () {
-        console.log('iframe loaded');
-        isIframeLoaded = true;
-        loadingOverlay.classList.add('hidden');
-        if (loadingTimer) {
-            clearTimeout(loadingTimer);
-            loadingTimer = null;
-        }
+    const attempt = ++connectionAttempt;
+    clearConnectionTimers();
+    connectionState = {
+        iframeLoaded: false,
+        roomJoined: false,
+        pushConnected: false,
+        viewConnected: false,
+        mediaConnected: false,
+        connectionFailed: false
     };
-    loadingTimer = setTimeout(() => {
-        console.log('loading timeout reached');
-        if (!isIframeLoaded) {
-            isIframeLoaded = true;
-            loadingOverlay.classList.add('hidden');
+    isIframeLoaded = false;
+    loadingOverlay.classList.remove('hidden');
+    setLoadingStatus('در حال بارگذاری سرویس تماس…');
+    statusIndicator.classList.remove('status-active');
+    statusIndicator.classList.add('status-inactive');
+
+    vdoFrame.onload = function () {
+        if (attempt !== connectionAttempt) return;
+        isIframeLoaded = true;
+        connectionState.iframeLoaded = true;
+        setLoadingStatus('سرویس بارگذاری شد؛ در حال ورود به اتاق…');
+        if (connectionTimers.iframe) clearTimeout(connectionTimers.iframe);
+        connectionTimers.iframe = null;
+        connectionTimers.room = setTimeout(() => {
+            if (attempt === connectionAttempt && !connectionState.roomJoined) {
+                setConnectionFailure('ROOM_JOIN_TIMEOUT', 'ورود به اتاق در زمان مقرر تأیید نشد.');
+            }
+        }, 30000);
+    };
+
+    connectionTimers.iframe = setTimeout(() => {
+        if (attempt === connectionAttempt && !connectionState.iframeLoaded) {
+            setConnectionFailure('IFRAME_LOAD_TIMEOUT', 'سرویس تماس بارگذاری نشد.');
         }
-        loadingTimer = null;
-    }, 8000);
+    }, 20000);
 }
 
 function updateCallLinks(changedElement, isStart = false) {
@@ -289,7 +352,6 @@ function updateCallLinks(changedElement, isStart = false) {
             if (slider) slider.style.transform = 'translateX(0)';
         }
         loadingOverlay.classList.remove('hidden');
-        isIframeLoaded = false;
         setupIframeLoadHandler();
         vdoFrame.src = updateUrlParams(baseIframeUrl, getParams());
         isMuted = false;
@@ -316,8 +378,9 @@ startCallBtn.addEventListener('click', () => {
         resetCallBtn.classList.remove('hidden');
         fullscreenBtn.classList.remove('hidden');
         muteBtn.classList.remove('hidden');
-        statusIndicator.classList.remove('status-inactive');
-        statusIndicator.classList.add('status-active');
+        statusIndicator.classList.remove('status-active');
+        statusIndicator.classList.add('status-inactive');
+        errorMessage.classList.add('hidden');
         videoCallCard.classList.add('active');
     } catch (error) {
         console.error('خطا در شروع تماس:', error);
@@ -329,10 +392,9 @@ startCallBtn.addEventListener('click', () => {
 
 stopCallBtn.addEventListener('click', () => {
     try {
-        if (loadingTimer) {
-            clearTimeout(loadingTimer);
-            loadingTimer = null;
-        }
+        clearConnectionTimers();
+        connectionAttempt++;
+        vdoFrame.onload = null;
         vdoFrame.src = '';
         obsLink.value = '';
         inviteLink.value = '';
@@ -353,6 +415,10 @@ stopCallBtn.addEventListener('click', () => {
         baseInviteUrl = '';
         baseIframeUrl = '';
         isIframeLoaded = false;
+        connectionState = {
+            iframeLoaded: false, roomJoined: false, pushConnected: false,
+            viewConnected: false, mediaConnected: false, connectionFailed: false
+        };
         isMuted = false;
         selfviewCheckbox.checked = false;
         selfviewCheckbox.disabled = true;
@@ -401,8 +467,8 @@ fullscreenBtn.addEventListener('click', () => {
 });
 
 muteBtn.addEventListener('click', () => {
-    if (!isIframeLoaded) {
-        errorMessage.textContent = 'لطفاً صبر کنید تا ارتباط برقرار شود.';
+    if (!connectionState.mediaConnected) {
+        errorMessage.textContent = 'تا زمان برقراری ارتباط رسانه‌ای امکان تغییر میکروفون وجود ندارد.';
         errorMessage.classList.remove('hidden');
         setTimeout(() => errorMessage.classList.add('hidden'), 3000);
         return;
@@ -486,24 +552,68 @@ copyInviteBtn.addEventListener('click', () => {
 });
 
 window.addEventListener('message', (event) => {
+    if (!vdoFrame || event.source !== vdoFrame.contentWindow) return;
     if (event.origin !== 'https://live.remotevm.ir') return;
+
     try {
         const data = event.data;
-        if (data.connected === true) {
-            loadingOverlay.classList.add('hidden');
-            isIframeLoaded = true;
-            if (loadingTimer) {
-                clearTimeout(loadingTimer);
-                loadingTimer = null;
+        if (!data || typeof data !== 'object' || typeof data.action !== 'string') {
+            if (data && typeof data === 'object' && typeof data.isMuted === 'boolean') {
+                isMuted = data.isMuted;
+                muteBtn.innerHTML = isMuted
+                    ? '<i class="fas fa-microphone-slash"></i> باصدا'
+                    : '<i class="fas fa-microphone"></i> بی‌صدا';
             }
-        } else if (data.connected === false) {
-            errorMessage.textContent = 'ارتباط قطع شد. در حال تلاش مجدد...';
-            errorMessage.classList.remove('hidden');
-            setTimeout(() => errorMessage.classList.add('hidden'), 3000);
+            return;
         }
-        if (data.isMuted !== undefined) {
+
+        switch (data.action) {
+            case 'joining-room':
+                setLoadingStatus('در حال ورود به اتاق…');
+                break;
+            case 'guest-connected':
+            case 'director-connected':
+                connectionState.roomJoined = true;
+                setLoadingStatus('ورود به اتاق تأیید شد؛ در حال برقراری ارتباط رسانه‌ای…');
+                if (connectionTimers.room) clearTimeout(connectionTimers.room);
+                connectionTimers.room = null;
+                if (!connectionState.mediaConnected) {
+                    const attempt = connectionAttempt;
+                    connectionTimers.media = setTimeout(() => {
+                        if (attempt === connectionAttempt && !connectionState.mediaConnected) {
+                            setConnectionFailure('MEDIA_CONNECTION_TIMEOUT', 'اتصال رسانه‌ای برقرار نشد.');
+                        }
+                    }, 45000);
+                }
+                evaluateMediaConnection();
+                break;
+            case 'push-connection':
+                if (typeof data.value === 'boolean') {
+                    connectionState.pushConnected = data.value;
+                    if (!data.value && connectionState.mediaConnected) {
+                        setConnectionFailure('PUSH_CONNECTION_LOST', 'ارتباط رسانه ارسالی قطع شد.');
+                    } else {
+                        evaluateMediaConnection();
+                    }
+                }
+                break;
+            case 'view-connection':
+                if (typeof data.value === 'boolean') {
+                    connectionState.viewConnected = data.value;
+                    if (!data.value && connectionState.mediaConnected && isConference && !connectionState.pushConnected) {
+                        setConnectionFailure('VIEW_CONNECTION_LOST', 'ارتباط رسانه دریافتی قطع شد.');
+                    } else {
+                        evaluateMediaConnection();
+                    }
+                }
+                break;
+        }
+
+        if (typeof data.isMuted === 'boolean') {
             isMuted = data.isMuted;
-            muteBtn.innerHTML = isMuted ? '<i class="fas fa-microphone-slash"></i> باصدا' : '<i class="fas fa-microphone"></i> بی‌صدا';
+            muteBtn.innerHTML = isMuted
+                ? '<i class="fas fa-microphone-slash"></i> باصدا'
+                : '<i class="fas fa-microphone"></i> بی‌صدا';
         }
     } catch (error) {
         console.error('خطا در پردازش پیام از iframe:', error);
