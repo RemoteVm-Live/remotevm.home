@@ -265,7 +265,7 @@ function setLoadingStatus(message) {
 }
 
 function setConnectionFailure(code, message) {
-    if (connectionState.connectionFailed || connectionState.mediaConnected) return;
+    if (connectionState.connectionFailed) return;
     connectionState.connectionFailed = true;
     clearConnectionTimers();
     loadingOverlay.classList.add('hidden');
@@ -306,6 +306,7 @@ function setupIframeLoadHandler() {
     };
     isIframeLoaded = false;
     loadingOverlay.classList.remove('hidden');
+    errorMessage.classList.add('hidden');
     setLoadingStatus('در حال بارگذاری سرویس تماس…');
     statusIndicator.classList.remove('status-active');
     statusIndicator.classList.add('status-inactive');
@@ -588,20 +589,24 @@ window.addEventListener('message', (event) => {
                 evaluateMediaConnection();
                 break;
             case 'push-connection':
-                if (typeof data.value === 'boolean') {
-                    connectionState.pushConnected = data.value;
-                    if (!data.value && connectionState.mediaConnected) {
-                        setConnectionFailure('PUSH_CONNECTION_LOST', 'ارتباط رسانه ارسالی قطع شد.');
-                    } else {
-                        evaluateMediaConnection();
-                    }
-                }
-                break;
             case 'view-connection':
                 if (typeof data.value === 'boolean') {
-                    connectionState.viewConnected = data.value;
-                    if (!data.value && connectionState.mediaConnected && isConference && !connectionState.pushConnected) {
-                        setConnectionFailure('VIEW_CONNECTION_LOST', 'ارتباط رسانه دریافتی قطع شد.');
+                    if (data.action === 'push-connection') {
+                        connectionState.pushConnected = data.value;
+                    } else {
+                        connectionState.viewConnected = data.value;
+                    }
+
+                    const expectedMediaStillAvailable = isConference
+                        ? (connectionState.pushConnected || connectionState.viewConnected)
+                        : connectionState.pushConnected;
+
+                    if (!data.value && connectionState.mediaConnected && !expectedMediaStillAvailable) {
+                        connectionState.mediaConnected = false;
+                        const code = data.action === 'push-connection'
+                            ? 'PUSH_CONNECTION_LOST'
+                            : 'VIEW_CONNECTION_LOST';
+                        setConnectionFailure(code, 'ارتباط رسانه‌ای مورد انتظار قطع شد.');
                     } else {
                         evaluateMediaConnection();
                     }
