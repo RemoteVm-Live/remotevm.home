@@ -1,190 +1,354 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - صفحه پیدا نشد | RemoteVM</title>
-    
-    <!-- Google Fonts: Vazirmatn -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg-color: #0d1117; /* پس‌زمینه تیره مانند GitHub */
-            --primary-color: #2a8cff; /* آبی درخشان */
-            --text-color: #c9d1d9; /* رنگ متن خوانا */
-            --glow-color: rgba(42, 140, 255, 0.8);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Vazirmatn', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            text-align: center;
-            overflow: hidden; /* جلوگیری از اسکرول به خاطر انیمیشن */
-        }
-
-        .container {
-            position: relative;
-            z-index: 2;
-        }
-
-        .error-code {
-            font-size: 12rem;
-            font-weight: 900;
-            position: relative;
-            color: white;
-            text-shadow: 
-                0 0 5px #fff,
-                0 0 10px #fff,
-                0 0 20px var(--primary-color),
-                0 0 30px var(--primary-color),
-                0 0 40px var(--primary-color);
-        }
-
-        .error-code span {
-            display: inline-block;
-            animation: glitch 3s infinite alternate;
-        }
-
-        /* انیمیشن گلیچ برای هر عدد با تاخیر متفاوت */
-        .error-code span:nth-child(1) { animation-delay: 0.1s; }
-        .error-code span:nth-child(2) { animation-delay: 0.3s; }
-        .error-code span:nth-child(3) { animation-delay: 0.2s; }
-
-        @keyframes glitch {
-            0%, 100% {
-                transform: translate(0, 0);
-                text-shadow: 
-                    0 0 5px #fff,
-                    0 0 10px #fff,
-                    0 0 20px var(--primary-color),
-                    0 0 30px var(--primary-color);
-            }
-            20% {
-                transform: translate(-3px, 3px);
-                text-shadow: 
-                    0 0 5px #ff4da6, 
-                    0 0 10px #ff4da6;
-            }
-            40% {
-                transform: translate(3px, -3px);
-                text-shadow: 
-                    0 0 5px #4dffc3, 
-                    0 0 10px #4dffc3;
-            }
-            60% {
-                transform: translate(-2px, 2px) skewX(10deg);
-            }
-            80% {
-                transform: translate(2px, -2px) skewY(-5deg);
-            }
-        }
-
-        .message {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-top: -20px;
-            margin-bottom: 20px;
-            animation: fadeIn 1s ease-out 0.5s forwards;
-            opacity: 0;
-        }
-
-        .sub-message {
-            font-size: 1.2rem;
-            max-width: 500px;
-            margin-bottom: 30px;
-            animation: fadeIn 1s ease-out 0.8s forwards;
-            opacity: 0;
-        }
-
-        .home-link {
-            display: inline-block;
-            padding: 12px 30px;
-            border: 2px solid var(--primary-color);
-            border-radius: 50px;
-            color: var(--primary-color);
-            background-color: transparent;
-            text-decoration: none;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            animation: fadeIn 1s ease-out 1.1s forwards;
-            opacity: 0;
-            box-shadow: 0 0 10px var(--glow-color);
-        }
-
-        .home-link:hover {
-            background-color: var(--primary-color);
-            color: var(--bg-color);
-            box-shadow: 0 0 25px var(--glow-color);
-            transform: translateY(-3px);
-        }
-
-        .brand-name {
-            position: absolute;
-            bottom: 30px;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-color);
-            opacity: 0.5;
-            letter-spacing: 4px;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* استایل برای موبایل */
-        @media (max-width: 768px) {
-            .error-code {
-                font-size: 8rem;
-            }
-            .message {
-                font-size: 1.5rem;
-            }
-            .sub-message {
-                font-size: 1rem;
-            }
-        }
-    </style>
-
-    <link rel="stylesheet" href="assets/navigation.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="صفحه موردنظر در RemoteVM پیدا نشد. می‌توانید به صفحه اصلی یا بخش محصولات بازگردید.">
+  <title>404 - این مسیر پیدا نشد | RemoteVM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/navigation.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --page-bg: #07111f;
+      --page-bg-soft: #0a1a2b;
+      --surface: rgba(13, 31, 50, .76);
+      --surface-border: rgba(107, 206, 238, .16);
+      --text: #edf8ff;
+      --muted: #9ab0c2;
+      --cyan: #48d8f5;
+      --blue: #438dff;
+      --pink: #e879d4;
+      --grid: rgba(104, 184, 218, .07);
+      --shadow: rgba(0, 0, 0, .34);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--page-bg); }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      font-family: "Vazirmatn", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(19, 93, 130, .22), transparent 42%),
+        radial-gradient(ellipse at 85% 12%, rgba(54, 68, 150, .14), transparent 34%),
+        linear-gradient(145deg, var(--page-bg), var(--page-bg-soft) 58%, #071321);
+      text-align: center;
+    }
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      content: "";
+      pointer-events: none;
+      opacity: .48;
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+    body.light-mode {
+      color-scheme: light;
+      --page-bg: #f2f8fc;
+      --page-bg-soft: #eaf4fa;
+      --surface: rgba(255, 255, 255, .82);
+      --surface-border: rgba(15, 115, 157, .17);
+      --text: #102b40;
+      --muted: #587184;
+      --cyan: #087fa8;
+      --blue: #346fe0;
+      --pink: #ba55a8;
+      --grid: rgba(35, 113, 148, .075);
+      --shadow: rgba(33, 77, 101, .12);
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(64, 181, 218, .15), transparent 42%),
+        linear-gradient(145deg, var(--page-bg), var(--page-bg-soft));
+    }
+    .error-main {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 40px, 1080px);
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(320px, .98fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 76px);
+      margin: 0 auto;
+      padding: clamp(46px, 8vh, 90px) 0 clamp(72px, 10vh, 110px);
+    }
+    .error-copy { grid-column: 2; grid-row: 1; text-align: right; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
+    .eyebrow::before {
+      width: 28px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+      box-shadow: 0 0 12px currentColor;
+    }
+    .error-title {
+      margin: 0;
+      font-size: clamp(2rem, 4.1vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: -.045em;
+    }
+    .error-title span {
+      display: block;
+      color: var(--cyan);
+      text-shadow: 0 0 28px rgba(72, 216, 245, .16);
+    }
+    .error-description {
+      max-width: 470px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: clamp(.98rem, 1.3vw, 1.08rem);
+      line-height: 2.15;
+    }
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .action {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 1px solid var(--surface-border);
+      border-radius: 13px;
+      color: var(--text);
+      background: rgba(255,255,255,.035);
+      text-decoration: none;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 700;
+      transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+    }
+    .action:hover { transform: translateY(-3px); border-color: rgba(72,216,245,.55); background: rgba(72,216,245,.08); }
+    .action:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    .action-primary {
+      color: #041522;
+      border-color: transparent;
+      background: linear-gradient(105deg, #55def0, #68aaff);
+      box-shadow: 0 10px 28px rgba(46, 164, 218, .2);
+    }
+    .action-primary:hover { color: #041522; background: linear-gradient(105deg, #83eafa, #8abaff); box-shadow: 0 14px 34px rgba(46,164,218,.28); }
+    .action svg { width: 17px; height: 17px; flex: 0 0 auto; }
+    .signal-scene {
+      position: relative;
+      grid-column: 1;
+      grid-row: 1;
+      width: 100%;
+      max-width: 510px;
+      aspect-ratio: 1 / .88;
+      justify-self: center;
+      isolation: isolate;
+    }
+    .scene-glow {
+      position: absolute;
+      inset: 13%;
+      z-index: -1;
+      border-radius: 50%;
+      background: rgba(34, 162, 214, .19);
+      filter: blur(62px);
+      animation: glow-breathe 7s ease-in-out infinite alternate;
+    }
+    .scene-grid {
+      position: absolute;
+      inset: 8% 2%;
+      border: 1px solid rgba(93, 190, 226, .12);
+      border-radius: 50%;
+      transform: rotate(-17deg) scaleY(.72);
+      box-shadow: 0 0 70px rgba(42, 155, 211, .07), inset 0 0 55px rgba(42, 155, 211, .05);
+    }
+    .signal-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .orbit { fill: none; stroke: rgba(91, 195, 229, .2); stroke-width: 1; stroke-dasharray: 3 10; transform-origin: 250px 220px; }
+    .orbit-a { animation: orbit-turn 38s linear infinite; }
+    .orbit-b { stroke: rgba(126, 140, 255, .18); stroke-dasharray: 2 13; animation: orbit-turn 52s linear infinite reverse; }
+    .route { fill: none; stroke: url(#routeGradient); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 5 11; animation: route-flow 3.8s linear infinite; }
+    .route-muted { fill: none; stroke: rgba(94, 169, 207, .25); stroke-width: 1.4; stroke-dasharray: 3 9; }
+    .node { fill: #69e2f4; filter: url(#softGlow); }
+    .node-pink { fill: #e879d4; filter: url(#softGlow); }
+    .node-pulse { transform-box: fill-box; transform-origin: center; animation: node-pulse 2.7s ease-in-out infinite; }
+    .node-pulse.delay { animation-delay: -1.1s; }
+    .core-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 54%;
+      aspect-ratio: 1.14;
+      display: grid;
+      place-content: center;
+      gap: 3px;
+      border: 1px solid rgba(130, 220, 245, .25);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(19, 49, 72, .9), rgba(8, 24, 42, .88));
+      box-shadow: 0 24px 70px var(--shadow), inset 0 1px 0 rgba(255,255,255,.09), 0 0 55px rgba(35, 171, 222, .12);
+      transform: translate(-50%, -50%) rotate(-5deg);
+      animation: card-float 6s ease-in-out infinite;
+      backdrop-filter: blur(14px);
+    }
+    body.light-mode .core-card { background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(224,242,250,.94)); }
+    .core-card::before, .core-card::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+      border: 1px solid rgba(90, 205, 238, .18);
+      border-radius: inherit;
+    }
+    .core-card::before { inset: 9px; }
+    .core-card::after { inset: -8px; opacity: .55; }
+    .core-label { color: var(--cyan); font-size: clamp(.52rem, 1vw, .7rem); font-weight: 700; letter-spacing: .28em; }
+    .core-number {
+      direction: ltr;
+      color: var(--text);
+      font-size: clamp(3.5rem, 8vw, 6.3rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -.075em;
+      text-shadow: 0 0 28px rgba(72,216,245,.22);
+    }
+    .core-status { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--muted); font-size: clamp(.55rem, 1vw, .7rem); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 12px var(--pink); }
+    .scene-caption {
+      position: absolute;
+      right: 4%;
+      bottom: 8%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 13px;
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      box-shadow: 0 12px 30px var(--shadow);
+      font-size: .72rem;
+      backdrop-filter: blur(12px);
+    }
+    .caption-icon { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 12px var(--pink); }
+    .page-foot {
+      position: relative;
+      z-index: 1;
+      padding: 0 20px 24px;
+      color: var(--muted);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      opacity: .72;
+    }
+    @keyframes route-flow { to { stroke-dashoffset: -64; } }
+    @keyframes orbit-turn { to { transform: rotate(360deg); } }
+    @keyframes node-pulse { 0%,100% { opacity: .55; transform: scale(.78); } 50% { opacity: 1; transform: scale(1.35); } }
+    @keyframes card-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -11px; } }
+    @keyframes glow-breathe { from { opacity: .55; transform: scale(.88); } to { opacity: .95; transform: scale(1.08); } }
+    @media (max-width: 760px) {
+      .error-main {
+        width: min(100% - 32px, 560px);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding: 34px 0 54px;
+      }
+      .signal-scene { grid-column: 1; grid-row: 1; width: min(100%, 390px); aspect-ratio: 1.08; }
+      .error-copy { grid-column: 1; grid-row: 2; text-align: center; }
+      .eyebrow { margin-bottom: 12px; }
+      .error-title { font-size: clamp(1.9rem, 7vw, 2.65rem); }
+      .error-description { margin: 12px auto 0; font-size: .96rem; }
+      .error-actions { justify-content: center; margin-top: 23px; }
+      .action { min-height: 48px; padding-inline: 17px; }
+      .scene-caption { right: 0; bottom: 4%; }
+      .page-foot { padding-bottom: 18px; }
+    }
+    @media (max-width: 380px) {
+      .error-main { width: min(100% - 24px, 340px); padding-top: 24px; }
+      .signal-scene { width: 100%; }
+      .error-actions { flex-direction: column; }
+      .action { width: 100%; }
+      .scene-caption { font-size: .64rem; }
+    }
+    @media (max-height: 680px) and (min-width: 761px) {
+      .error-main { padding-top: 24px; padding-bottom: 32px; gap: 28px; }
+      .signal-scene { max-width: 410px; }
+      .error-title { font-size: clamp(2rem, 3.5vw, 2.8rem); }
+      .error-description { margin-top: 10px; }
+      .error-actions { margin-top: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="error-code">
-            <span>4</span><span>0</span><span>4</span>
-        </div>
-        <h1 class="message">صفحه پیدا نشد</h1>
-        <p class="sub-message">
-            ⛔️ 🤖 ⛔️
-        </p>
-        <a href="/" class="home-link">بازگشت به RemoteVM</a>
+  <main class="error-main">
+    <section class="error-copy" aria-labelledby="error-title">
+      <div class="eyebrow">REMOTEVM / SIGNAL RECOVERY</div>
+      <h1 class="error-title" id="error-title">این مسیر <span>پیدا نشد!</span></h1>
+      <p class="error-description">
+        صفحه‌ای که به دنبال آن هستید وجود ندارد، منتقل شده یا آدرس آن تغییر کرده است.
+        می‌توانید از مسیرهای زیر به بخش‌های اصلی RemoteVM برگردید.
+      </p>
+      <nav class="error-actions" aria-label="مسیرهای جایگزین">
+        <a class="action action-primary" href="https://remotevm.ir/">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          بازگشت به صفحه اصلی
+        </a>
+        <a class="action" href="https://remotevm.ir/product/">
+          مشاهده محصولات
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </nav>
+    </section>
+
+    <div class="signal-scene" role="img" aria-label="تصویر متحرک مسیر ارتباطی قطع‌شده با کد خطای ۴۰۴">
+      <div class="scene-glow"></div>
+      <div class="scene-grid"></div>
+      <svg class="signal-svg" viewBox="0 0 500 440" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="routeGradient" x1="55" y1="70" x2="435" y2="370" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#4adcf4"/><stop offset=".52" stop-color="#648eff"/><stop offset="1" stop-color="#e879d4"/>
+          </linearGradient>
+          <filter id="softGlow" x="-300%" y="-300%" width="600%" height="600%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse class="orbit orbit-a" cx="250" cy="220" rx="213" ry="145"/>
+        <ellipse class="orbit orbit-b" cx="250" cy="220" rx="177" ry="194"/>
+        <path class="route-muted" d="M65 115 145 157 185 157M315 282 352 282 435 328"/>
+        <path class="route" d="M65 115 145 157 184 157"/>
+        <path class="route" d="M316 282 352 282 435 328" style="animation-delay:-1.8s"/>
+        <path class="route-muted" d="M105 340 164 302 190 302M310 139 365 105 420 125"/>
+        <path class="route" d="M105 340 164 302 190 302" style="animation-delay:-.9s"/>
+        <path class="route" d="M310 139 365 105 420 125" style="animation-delay:-2.4s"/>
+        <circle class="node node-pulse" cx="65" cy="115" r="4"/><circle class="node node-pulse delay" cx="435" cy="328" r="4"/>
+        <circle class="node-pink node-pulse delay" cx="105" cy="340" r="3.5"/><circle class="node node-pulse" cx="420" cy="125" r="3.5"/>
+        <circle cx="184" cy="157" r="3" fill="#e879d4"/><circle cx="190" cy="302" r="3" fill="#e879d4"/>
+        <path d="M214 93h72M214 347h72" stroke="url(#routeGradient)" stroke-opacity=".35" stroke-dasharray="2 7"/>
+      </svg>
+      <div class="core-card">
+        <span class="core-label">PATH NOT FOUND</span>
+        <strong class="core-number">404</strong>
+        <span class="core-status"><i class="status-dot"></i> مسیر ارتباطی نامعتبر است</span>
+      </div>
+      <div class="scene-caption"><i class="caption-icon"></i><span>در حال بازیابی مسیر...</span></div>
     </div>
+  </main>
 
-    <div class="brand-name">RemoteVM</div>
-
-
-    <script defer src="assets/navigation.js"></script>
+  <footer class="page-foot">REMOTEVM <span aria-hidden="true">·</span> CONNECT BEYOND LIMITS</footer>
+  <script defer src="assets/navigation.js"></script>
 </body>
 </html>
