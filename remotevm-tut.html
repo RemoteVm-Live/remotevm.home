@@ -253,6 +253,64 @@
             color: var(--neon-purple);
             transform: translateX(5px);
         }
+            /* Hero motion graphic: a calm, CSS-driven RemoteVM connection scene. */
+            .hero-animation-stage {
+              position: relative; isolation: isolate; min-height: 390px; overflow: hidden;
+              display: grid; place-items: center; padding: 28px;
+              border: 1px solid rgba(87, 194, 231, .24); border-radius: 28px;
+              background:
+                radial-gradient(ellipse at 50% 48%, rgba(0,191,255,.15), transparent 48%),
+                linear-gradient(145deg, #10243a 0%, #0b1729 58%, #091321 100%);
+              box-shadow: 0 28px 80px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.045);
+            }
+            .hero-animation-stage::before, .hero-animation-stage::after {
+              content: ""; position: absolute; z-index: -1; border: 1px solid rgba(88,190,224,.10);
+              border-radius: 50%; aspect-ratio: 1; pointer-events: none;
+            }
+            .hero-animation-stage::before { width: 82%; animation: orbit-breathe 8s ease-in-out infinite; }
+            .hero-animation-stage::after { width: 112%; border-style: dashed; opacity: .42; animation: orbit-rotate 48s linear infinite; }
+            .hero-gridlines {
+              position: absolute; inset: 0; z-index: -1; opacity: .23; pointer-events: none;
+              background-image: linear-gradient(rgba(132,190,220,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(132,190,220,.08) 1px, transparent 1px);
+              background-size: 34px 34px; mask-image: radial-gradient(ellipse at center, #000 12%, transparent 76%);
+            }
+            .connection-art { width: min(100%, 520px); height: auto; overflow: visible; filter: drop-shadow(0 18px 30px rgba(0,0,0,.2)); }
+            .connection-art .signal-path { stroke-dasharray: 7 13; animation: signal-flow 2.8s linear infinite; }
+            .connection-art .signal-path.reverse { animation-direction: reverse; animation-duration: 3.5s; }
+            .connection-art .pulse-ring { transform-box: fill-box; transform-origin: center; animation: ring-pulse 3.2s ease-out infinite; }
+            .connection-art .pulse-ring.delay { animation-delay: 1.6s; }
+            .connection-art .live-dot { transform-box: fill-box; transform-origin: center; animation: live-pulse 1.8s ease-in-out infinite; }
+            .connection-art .screen-glow { animation: screen-glow 4s ease-in-out infinite; }
+            .hero-float-card {
+              position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 13px;
+              border: 1px solid rgba(144,205,230,.2); border-radius: 13px;
+              background: rgba(8,18,31,.84); box-shadow: 0 12px 30px rgba(0,0,0,.24);
+              color: #dcecff; font-size: .72rem; backdrop-filter: blur(14px);
+              animation: float-card 5s ease-in-out infinite;
+            }
+            .hero-float-card strong { display: block; color: #f2f8ff; font-size: .75rem; line-height: 1.5; }
+            .hero-float-card small { display: block; color: #91a8c2; font-size: .64rem; line-height: 1.5; }
+            .hero-float-card .status-light { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #55dfa8; box-shadow: 0 0 13px rgba(85,223,168,.65); }
+            .hero-float-live { inset-block-start: 28px; inset-inline-start: 20px; }
+            .hero-float-users { inset-block-end: 28px; inset-inline-end: 18px; animation-delay: -2.2s; }
+            .hero-float-users .user-stack { display: flex; direction: ltr; padding-inline-start: 5px; }
+            .hero-float-users .user-stack i {
+              width: 25px; height: 25px; display: grid; place-items: center; margin-inline-start: -6px;
+              border: 2px solid #0b1729; border-radius: 50%; color: #dff8ff; background: #1c5872;
+              font-size: .55rem; font-style: normal; font-weight: 800;
+            }
+            .hero-animation-label {
+              position: absolute; inset-inline-start: 22px; inset-block-end: 18px;
+              color: rgba(175,204,226,.58); font-size: .62rem; letter-spacing: .16em; direction: ltr;
+            }
+            @keyframes signal-flow { to { stroke-dashoffset: -80; } }
+            @keyframes ring-pulse { 0% { opacity: .7; transform: scale(.72); } 80%,100% { opacity: 0; transform: scale(1.65); } }
+            @keyframes live-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .48; transform: scale(.78); } }
+            @keyframes screen-glow { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
+            @keyframes orbit-breathe { 0%,100% { transform: scale(.96); opacity: .55; } 50% { transform: scale(1.04); opacity: 1; } }
+            @keyframes orbit-rotate { to { transform: rotate(360deg); } }
+            @keyframes float-card { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+        
         @media (max-width: 768px) {
             .container {
                 padding: 1rem;
@@ -264,6 +322,10 @@
                 width: 90%;
                 font-size: 1rem;
             }
+            .hero-animation-stage { min-height: 300px; padding: 18px 10px; border-radius: 21px; }
+            .hero-float-live { inset-block-start: 15px; inset-inline-start: 10px; }
+            .hero-float-users { inset-block-end: 16px; inset-inline-end: 9px; }
+            .hero-animation-label { inset-inline-start: 12px; inset-block-end: 10px; font-size: .52rem; }
             .menu-panel {
                 width: 200px;
             }
@@ -310,8 +372,55 @@
                 <i class="fas fa-video text-[var(--neon-blue)] text-3xl"></i> آموزش استفاده از RemoteVM
             </h1>
             <p class="text-lg mb-6">راهنمای جامع برای برگزاری کنفرانس‌های ویدیویی و استریم با کیفیت بالا</p>
-            <div class="image-placeholder">
-                <img src="./remotevm-tut/RemoteVm01.jpg" alt="پیش‌نمایش RemoteVM">
+            <div class="hero-animation-stage" role="img" aria-label="انیمیشن مفهومی اتصال زنده RemoteVM؛ نمایشگر مرکزی با مسیرهای ارتباطی و وضعیت استریم">
+              <div class="hero-gridlines" aria-hidden="true"></div>
+              <svg class="connection-art" viewBox="0 0 560 390" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="vmScreen" x1="132" y1="64" x2="430" y2="314" gradientUnits="userSpaceOnUse"><stop stop-color="#1C4966"/><stop offset="1" stop-color="#10243A"/></linearGradient>
+                  <linearGradient id="vmPanel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173B55"/><stop offset="1" stop-color="#10243A"/></linearGradient>
+                  <linearGradient id="vmWave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4CE0F0"/><stop offset="1" stop-color="#168FE4"/></linearGradient>
+                  <filter id="vmShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
+                </defs>
+                <circle cx="280" cy="190" r="142" stroke="#4ECDEB" stroke-opacity=".12"/>
+                <circle class="pulse-ring" cx="280" cy="190" r="128" stroke="#55DDF2" stroke-opacity=".5" stroke-width="1.5"/>
+                <circle class="pulse-ring delay" cx="280" cy="190" r="128" stroke="#55DDF2" stroke-opacity=".5" stroke-width="1.5"/>
+                <path class="signal-path" d="M52 190H126C145 190 149 170 169 170H205" stroke="#48D7EF" stroke-width="2" stroke-linecap="round"/>
+                <path class="signal-path reverse" d="M355 222H396C418 222 418 190 442 190H510" stroke="#48D7EF" stroke-width="2" stroke-linecap="round"/>
+                <path class="signal-path" d="M280 35V76M280 304V350" stroke="#328FC5" stroke-opacity=".7" stroke-width="1.5"/>
+                <circle cx="51" cy="190" r="4" fill="#65E6F2"/><circle cx="510" cy="190" r="4" fill="#65E6F2"/>
+                <circle cx="280" cy="35" r="3" fill="#65E6F2"/><circle cx="280" cy="350" r="3" fill="#65E6F2"/>
+                <ellipse cx="280" cy="307" rx="150" ry="22" fill="#00BFFF" fill-opacity=".12" filter="url(#vmShadow)"/>
+                <g class="screen-glow">
+                  <rect x="125" y="72" width="310" height="226" rx="19" fill="#071321" stroke="#4ACDE8" stroke-opacity=".52" stroke-width="1.5"/>
+                  <rect x="135" y="82" width="290" height="206" rx="12" fill="url(#vmScreen)"/>
+                  <path d="M135 94a12 12 0 0 1 12-12h266a12 12 0 0 1 12 12v19H135V94Z" fill="#0B1A2A"/>
+                  <circle cx="151" cy="98" r="3" fill="#F06E83"/><circle cx="162" cy="98" r="3" fill="#E7B75E"/><circle cx="173" cy="98" r="3" fill="#57D9A5"/>
+                  <rect x="193" y="94" width="83" height="7" rx="3.5" fill="#29475D"/>
+                  <rect x="148" y="126" width="174" height="116" rx="9" fill="#0B2033" stroke="#3A7895" stroke-opacity=".45"/>
+                  <rect x="156" y="134" width="158" height="100" rx="6" fill="#12334A"/>
+                  <circle cx="236" cy="178" r="26" fill="#1D5A76"/>
+                  <path d="M194 224c5-25 21-37 42-37s37 12 42 37" fill="#287C99"/>
+                  <path d="M156 212c22-18 37-20 54-9 15 10 27 9 42-2 22-17 38-12 62 5v28H156v-22Z" fill="#17445D"/>
+                  <rect x="332" y="126" width="80" height="8" rx="4" fill="#6DE5F3" fill-opacity=".75"/>
+                  <rect x="332" y="143" width="61" height="5" rx="2.5" fill="#7193AA" fill-opacity=".55"/>
+                  <rect x="332" y="157" width="70" height="5" rx="2.5" fill="#7193AA" fill-opacity=".35"/>
+                  <rect x="332" y="181" width="80" height="38" rx="7" fill="url(#vmPanel)" stroke="#3D8CAC" stroke-opacity=".38"/>
+                  <circle cx="345" cy="194" r="4" fill="#5DE1AB"/><rect x="355" y="190" width="43" height="5" rx="2.5" fill="#C6E8F4" fill-opacity=".72"/>
+                  <rect x="355" y="200" width="28" height="4" rx="2" fill="#7299AF" fill-opacity=".5"/>
+                  <rect x="148" y="253" width="264" height="22" rx="7" fill="#0A1A2A"/>
+                  <circle cx="165" cy="264" r="5" fill="#52D9A8"/><rect x="179" y="261" width="74" height="5" rx="2.5" fill="#54748B"/>
+                  <rect x="360" y="259" width="38" height="10" rx="5" fill="#087CA7" fill-opacity=".8"/>
+                  <rect x="262" y="298" width="36" height="12" rx="4" fill="#31556A"/>
+                  <path d="M238 313h84" stroke="#31556A" stroke-width="5" stroke-linecap="round"/>
+                </g>
+                <circle class="live-dot" cx="397" cy="92" r="5" fill="#58E3AB"/>
+                <circle cx="397" cy="92" r="11" stroke="#58E3AB" stroke-opacity=".35"/>
+                <g fill="#4FD7EE"><circle cx="104" cy="113" r="3"/><circle cx="459" cy="270" r="3"/><circle cx="470" cy="104" r="2"/></g>
+                <path d="M98 282l8-8m-8 0 8 8M454 125l8-8m-8 0 8 8" stroke="#4BCDE8" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <div class="hero-float-card hero-float-live"><span class="status-light" aria-hidden="true"></span><span><strong>LIVE CONNECTION</strong><small>اتصال برقرار است</small></span></div>
+              <div class="hero-float-card hero-float-users"><span class="user-stack" aria-hidden="true"><i>R</i><i>V</i><i>+</i></span><span><strong>جلسه گروهی</strong><small>استریم و ارتباط هم‌زمان</small></span></div>
+              <span class="hero-animation-label" aria-hidden="true">REMOTEVM / REAL-TIME STUDIO</span>
             </div>
         </section>
 
