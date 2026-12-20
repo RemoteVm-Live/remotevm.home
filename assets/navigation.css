@@ -83,3 +83,15 @@ body.light-mode .rvm-global-menu a i { color:#087da8; }
 body.light-mode .rvm-global-menu a:hover { color:#075d7e; background:rgba(0,160,210,.09); border-color:rgba(0,145,190,.22); }
 @media(max-width:480px) { .rvm-global-header .rvm-header-inner { min-height:64px; width:calc(100% - 24px); } .rvm-global-menu { width:min(88vw,340px); padding:20px 16px; } }
 @media(prefers-reduced-motion:reduce) { .rvm-global-header *, .rvm-global-menu, .rvm-global-overlay { transition-duration:.01ms !important; } }
+
+/* Inline SVG navigation icons: independent of icon-font/CDN availability */
+.rvm-global-header .rvm-nav-icon {
+  display:block; width:21px; height:21px; fill:none; stroke:currentColor;
+  stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+}
+.rvm-global-menu .rvm-menu-icon {
+  display:block; width:20px; height:20px; fill:none; stroke:currentColor;
+  stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round;
+}
+.rvm-global-menu a .rvm-menu-icon { flex:0 0 21px; width:21px; height:21px; color:#28c9f5; }
+body.light-mode .rvm-global-menu a .rvm-menu-icon { color:#087da8; }
