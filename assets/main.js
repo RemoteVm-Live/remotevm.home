@@ -588,6 +588,7 @@ window.addEventListener('message', (event) => {
                 if (connectionTimers.room) clearTimeout(connectionTimers.room);
                 connectionTimers.room = null;
                 if (!connectionState.mediaConnected) {
+                    if (connectionTimers.media) clearTimeout(connectionTimers.media);
                     const attempt = connectionAttempt;
                     connectionTimers.media = setTimeout(() => {
                         if (attempt === connectionAttempt && !connectionState.mediaConnected) {
