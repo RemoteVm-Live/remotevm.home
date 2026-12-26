@@ -1,3 +1,13 @@
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('./fonts/Vazirmatn.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+.ui-icon { display: inline-block; width: 1em; height: 1em; flex-shrink: 0; vertical-align: -0.125em; }
+.feature-icon.ui-icon { width: 1em; height: 1em; }
+
         #menuToggle {
             display: flex !important; /* همیشه نمایش داده بشه */
         }
@@ -917,7 +927,7 @@ body.light-mode .home-product-content p { color:var(--text-light,#1e293b); }
 .home-product-link { font-size:.85rem; }
 .home-product-status { display:inline-block; margin-bottom:.25rem; padding:.2rem .65rem; color:#f87171; background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.28); border-radius:999px; font-size:.75rem; font-weight:700; }
 .home-product-course-art { flex-direction:column; gap:.25rem; color:#67e8f9; background:linear-gradient(135deg,rgba(8,145,178,.22),rgba(79,70,229,.25)); }
-.home-product-course-art i { font-size:2.7rem; margin-bottom:.25rem; }
+.home-product-course-art .ui-icon { font-size:2.7rem; margin-bottom:.25rem; }
 .home-product-course-art span { color:#fff; font-size:1.45rem; font-weight:800; }
 .home-product-course-art small { color:#cbd5e1; }
 .home-products-control { flex:0 0 38px; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(0,191,255,.3); border-radius:50%; color:var(--neon-blue,#00bfff); background:rgba(0,191,255,.07); cursor:pointer; transition:background .2s ease,border-color .2s ease; }
@@ -1103,7 +1113,7 @@ body.light-mode #closeMenuBtn {
     line-height: 1.6;
     transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
 }
-#mobileMenu a i {
+#mobileMenu a .ui-icon {
     flex: 0 0 21px;
     width: 21px;
     text-align: center;
@@ -1120,7 +1130,7 @@ body.light-mode #mobileMenu a {
     color: #263d50;
     background: rgba(0, 110, 160, .035);
 }
-body.light-mode #mobileMenu a i {
+body.light-mode #mobileMenu a .ui-icon {
     color: #087da8;
 }
 body.light-mode #mobileMenu a:hover {

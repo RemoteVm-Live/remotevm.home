@@ -1,14 +1,22 @@
+// Local SVG icon paths; no external icon font required.
+const iconPaths = {"video":"<rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><path d=\"m16 10 6-4v12l-6-4\"/>","microphone":"<rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/><path d=\"M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8\"/>","microphone-slash":"<path d=\"M9 9v3a3 3 0 0 0 5 2M9 5a3 3 0 0 1 6 0v5M5 10v2a7 7 0 0 0 12 5m2-7v2M12 19v3m-4 0h8M2 2l20 20\"/>","comments":"<path d=\"M21 11a8 8 0 0 1-8 8H8l-5 3 1-6a8 8 0 1 1 17-5Z\"/><path d=\"M8 10h8m-8 4h5\"/>","moon":"<path d=\"M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2\"/>","bars":"<path d=\"M3 6h18M3 12h18M3 18h18\"/>","times":"<path d=\"m6 6 12 12M18 6 6 18\"/>","home":"<path d=\"m2 11 10-8 10 8M5 9v12h14V9M9 21v-8h6v8\"/>","book":"<path d=\"M4 4h13a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3Zm0 14a3 3 0 0 1 3-2h13\"/>","book-open":"<path d=\"M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14\"/>","info-circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6m0-10v1\"/>","users-cog":"<circle cx=\"9\" cy=\"7\" r=\"3\"/><path d=\"M2 19v-2a7 7 0 0 1 11-5\"/><circle cx=\"17\" cy=\"16\" r=\"4\"/><path d=\"M17 10v2m0 8v2m-6-6h2m8 0h2\"/>","eye":"<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","eye-slash":"<path d=\"M3 3l18 18M10 5h2c6 0 10 7 10 7a18 18 0 0 1-4 4M6 7a18 18 0 0 0-4 5s4 7 10 7c1 0 2 0 3-1\"/>","chalkboard-teacher":"<path d=\"M8 3h14v13H11M12 7h7m-7 4h5\"/><circle cx=\"5\" cy=\"10\" r=\"2.5\"/><path d=\"M1 21v-3a4 4 0 0 1 8 0v3m0-5 4-4\"/>","sliders":"<path d=\"M3 6h18M3 12h18M3 18h18\"/><circle cx=\"8\" cy=\"6\" r=\"2\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"10\" cy=\"18\" r=\"2\" fill=\"currentColor\"/>","box-open":"<path d=\"m3 8 9-5 9 5-9 5Zm0 0v9l9 5 9-5V8m-9 5v9M3 8l-2 4 8 5 3-4m9-5 2 4-8 5-3-4\"/>","play":"<path d=\"m7 4 14 8-14 8Z\" fill=\"currentColor\" stroke=\"none\"/>","expand":"<path d=\"M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5\"/>","sync":"<path d=\"M20 8a9 9 0 0 0-15-2L2 9m0-6v6h6m-4 7a9 9 0 0 0 15 2l3-3m0 6v-6h-6\"/>","stop":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\" fill=\"currentColor\"/>","users":"<circle cx=\"9\" cy=\"7\" r=\"3\"/><path d=\"M2 20v-2a7 7 0 0 1 14 0v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2\"/>","user-circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"9\" r=\"3\"/><path d=\"M5 19a7 7 0 0 1 14 0\"/>","volume-high":"<path d=\"M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14\"/>","chevron-down":"<path d=\"m5 9 7 7 7-7\"/>","chevron-left":"<path d=\"m15 5-7 7 7 7\"/>","chevron-right":"<path d=\"m9 5 7 7-7 7\"/>","copy":"<rect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3\"/>","arrow-left":"<path d=\"M21 12H3m8-8-8 8 8 8\"/>","graduation-cap":"<path d=\"m2 9 10-5 10 5-10 5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8\"/>","phone":"<path d=\"M6 3 3 6c1 8 7 14 15 15l3-3-5-4-3 3c-3-1-5-3-6-6l3-3Z\"/>","camera":"<path d=\"M3 7h5l2-3h4l2 3h5v13H3Z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/>","lock":"<rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"2\"/><path d=\"M8 10V6a4 4 0 0 1 8 0v4m-4 5v3\"/>","mobile-alt":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M10 18h4\"/>","cloud":"<path d=\"M6 19a5 5 0 0 1 0-10 7 7 0 0 1 13-1 5.5 5.5 0 0 1 0 11Z\"/>"};
+function uiIcon(name, extra = '') {
+    const path = iconPaths[name];
+    if (!path) return '';
+    return `<svg class="ui-icon ${extra}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
+}
+
 // Theme Toggle
 const savedTheme = localStorage.getItem('theme') || 'dark';
 if (savedTheme === 'light') {
     document.body.classList.add('light-mode');
-    document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+    document.getElementById('themeToggle').innerHTML = uiIcon('sun');
 }
 document.getElementById('themeToggle').addEventListener('click', () => {
     document.body.classList.toggle('light-mode');
     const isLight = document.body.classList.contains('light-mode');
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
-    document.getElementById('themeToggle').innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    document.getElementById('themeToggle').innerHTML = isLight ? uiIcon('sun') : uiIcon('moon');
 });
 
 // Mobile Menu - اصلاح شده و کاملاً ایمن
@@ -57,7 +65,7 @@ if (menuToggle && mobileMenu && closeMenuBtn && menuOverlay) {
 }
 
 // Hide Overlay
-setTimeout(() => document.getElementById('overlay').classList.add('hidden'), 2000);
+document.getElementById('overlay')?.classList.add('hidden');
 
 // Scroll Reveal
 const observer = new IntersectionObserver((entries) => {
@@ -69,15 +77,15 @@ document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
 
 // Features
 const features = [
-    { icon: 'fa-chalkboard-teacher', title: 'ساخت کلاس مجازی', desc: 'ساخت کلاس با چند کلیک.', url: 'https://class.remotevm.ir' },
-    { icon: 'fa-phone', title: 'تماس تصویری', desc: 'شروع تماس ویدیویی با چند کلیک.', url: 'https://call.remotevm.ir' },
-    { icon: 'fa-camera', title: 'انتقال تصویر دوربین موبایل', desc: 'دوربین موبایل را بدون نرم‌افزار به وب‌کم بی‌سیم تبدیل کنید.', url: 'https://webcam.remotevm.ir' },
-    { icon: 'fa-video', title: 'ویدیو با کیفیت بالا', desc: 'انتقال ویدیو با رزولوشن بالا بدون تاخیر.' },
-    { icon: 'fa-microphone', title: 'صدا استریو', desc: 'صدای شفاف و با کیفیت استریو.' },
-    { icon: 'fa-users', title: 'ویدیو کنفرانس', desc: 'جلسات گروهی با چندین شرکت‌کننده.' },
-    { icon: 'fa-lock', title: 'امنیت بالا', desc: 'رمزنگاری end-to-end برای حفظ حریم خصوصی.' },
-    { icon: 'fa-mobile-alt', title: 'سازگار با موبایل', desc: 'پشتیبانی کامل از دستگاه‌های موبایل.' },
-    { icon: 'fa-cloud', title: 'ارتباط P2P', desc: 'بدون نیاز به نصب نرم‌افزار.' }
+    { icon: 'chalkboard-teacher', title: 'ساخت کلاس مجازی', desc: 'ساخت کلاس با چند کلیک.', url: 'https://class.remotevm.ir' },
+    { icon: 'phone', title: 'تماس تصویری', desc: 'شروع تماس ویدیویی با چند کلیک.', url: 'https://call.remotevm.ir' },
+    { icon: 'camera', title: 'انتقال تصویر دوربین موبایل', desc: 'دوربین موبایل را بدون نرم‌افزار به وب‌کم بی‌سیم تبدیل کنید.', url: 'https://webcam.remotevm.ir' },
+    { icon: 'video', title: 'ویدیو با کیفیت بالا', desc: 'انتقال ویدیو با رزولوشن بالا بدون تاخیر.' },
+    { icon: 'microphone', title: 'صدا استریو', desc: 'صدای شفاف و با کیفیت استریو.' },
+    { icon: 'users', title: 'ویدیو کنفرانس', desc: 'جلسات گروهی با چندین شرکت‌کننده.' },
+    { icon: 'lock', title: 'امنیت بالا', desc: 'رمزنگاری end-to-end برای حفظ حریم خصوصی.' },
+    { icon: 'mobile-alt', title: 'سازگار با موبایل', desc: 'پشتیبانی کامل از دستگاه‌های موبایل.' },
+    { icon: 'cloud', title: 'ارتباط P2P', desc: 'بدون نیاز به نصب نرم‌افزار.' }
 ];
 const featuresContainer = document.getElementById('featuresContainer');
 features.forEach((feature, index) => {
@@ -85,7 +93,7 @@ features.forEach((feature, index) => {
     card.className = 'feature-card featured-card card-hover scroll-reveal cursor-custom animate-fade-in-up';
     card.style.animationDelay = `${index * 0.1}s`;
     let content = `
-        <i class="fas ${feature.icon} feature-icon micro-animation"></i>
+        ${uiIcon(feature.icon, 'feature-icon micro-animation')}
         <h3 class="feature-title text-xl font-semibold mb-2">${feature.title}</h3>
         <p class="feature-desc text-l-400">${feature.desc}</p>
     `;
@@ -146,7 +154,7 @@ const videoDeviceSelect = document.getElementById('videoDeviceSelect');
 bitrateValue.textContent = `${bitrateRange.value} kbps`;
 advancedSettingsToggle.addEventListener('click', () => {
     advancedSettingsPanel.classList.toggle('hidden');
-    const icon = advancedSettingsToggle.querySelector('i');
+    const icon = advancedSettingsToggle.querySelector('.ui-icon');
     icon.style.transform = advancedSettingsPanel.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
 });
 bitrateRange.addEventListener('input', () => {
@@ -365,7 +373,7 @@ function updateCallLinks(changedElement, isStart = false) {
         setupIframeLoadHandler();
         vdoFrame.src = updateUrlParams(baseIframeUrl, getParams());
         isMuted = false;
-        muteBtn.innerHTML = '<i class="fas fa-microphone"></i> بی‌صدا';
+        muteBtn.innerHTML = uiIcon('microphone') + ' بی‌صدا';
     }
     obsLink.value = updateUrlParams(baseObsUrl, getParams(true));
     if (isConference) {
@@ -448,7 +456,7 @@ resetCallBtn.addEventListener('click', () => {
         vdoFrame.src = updateUrlParams(baseIframeUrl, getParams());
         updateCallLinks(resetCallBtn);
         isMuted = false;
-        muteBtn.innerHTML = '<i class="fas fa-microphone"></i> بی‌صدا';
+        muteBtn.innerHTML = uiIcon('microphone') + ' بی‌صدا';
     } catch (error) {
         console.error('خطا در بازنشانی تماس:', error);
         errorMessage.textContent = 'خطا در بازنشانی تماس. لطفاً دوباره تلاش کنید.';
@@ -485,7 +493,7 @@ muteBtn.addEventListener('click', () => {
     }
     try {
         isMuted = !isMuted;
-        muteBtn.innerHTML = isMuted ? '<i class="fas fa-microphone-slash"></i> باصدا' : '<i class="fas fa-microphone"></i> بی‌صدا';
+        muteBtn.innerHTML = isMuted ? uiIcon('microphone-slash') + ' باصدا' : uiIcon('microphone') + ' بی‌صدا';
         vdoFrame.contentWindow.postMessage({ mute: isMuted }, 'https://live.remotevm.ir');
     } catch (err) {
         console.error('خطا در تغییر وضعیت بی‌صدا:', err);
@@ -571,8 +579,8 @@ window.addEventListener('message', (event) => {
             if (data && typeof data === 'object' && typeof data.isMuted === 'boolean') {
                 isMuted = data.isMuted;
                 muteBtn.innerHTML = isMuted
-                    ? '<i class="fas fa-microphone-slash"></i> باصدا'
-                    : '<i class="fas fa-microphone"></i> بی‌صدا';
+                    ? uiIcon('microphone-slash') + ' باصدا'
+                    : uiIcon('microphone') + ' بی‌صدا';
             }
             return;
         }
@@ -627,8 +635,8 @@ window.addEventListener('message', (event) => {
         if (typeof data.isMuted === 'boolean') {
             isMuted = data.isMuted;
             muteBtn.innerHTML = isMuted
-                ? '<i class="fas fa-microphone-slash"></i> باصدا'
-                : '<i class="fas fa-microphone"></i> بی‌صدا';
+                ? uiIcon('microphone-slash') + ' باصدا'
+                : uiIcon('microphone') + ' بی‌صدا';
         }
     } catch (error) {
         console.error('خطا در پردازش پیام از iframe:', error);

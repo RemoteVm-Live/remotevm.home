@@ -15,48 +15,22 @@
     <title>RemoteVM - استودیو انتقال تصویر</title>
     <link rel="stylesheet" type="text/css" href="./assets/style.css" />
     <link rel="icon" type="image/png" href="favicon.png" sizes="32x32">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" async>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'vazir': ['Vazirmatn', 'sans-serif'],
-                    },
-                    colors: {
-                        'neon-blue': '#00bfff',
-                        'neon': '#0fffff',
-                        'neon-pink': '#ff32d3',
-                        'primary': '#6366f1',
-                        'success': '#22c55e',
-                        'dark-bg': 'linear-gradient(135deg, #07102e 0%, #13173a 100%)',
-                    },
-                    animation: {
-                        'pulse-glow': 'pulse-glow 2s infinite',
-                        'float': 'float 3s ease-in-out infinite',
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="./assets/tailwind.css" />
 
 </head>
 <body class="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white">
 
     <!-- Loading Overlay -->
-    <div id="overlay" class="overlay fixed inset-0 bg-black/90 backdrop-blur-xl flex items-center justify-center z-50 transition-opacity duration-500">
+    <div id="overlay" class="overlay hidden fixed inset-0 bg-black/90 backdrop-blur-xl flex items-center justify-center z-50 transition-opacity duration-500">
         <div class="overlay-content text-center animate-pulse">
             <h1 class="text-5xl md:text-6xl font-bold bg-gradient-to-r from-neon-blue to-neon mb-4">
                 RemoteVM
             </h1>
             <p class="text-lg md:text-xl opacity-80 mb-8">استودیو انتقال تصویر</p>
             <div class="overlay-icons flex justify-center gap-6 text-3xl">
-                <div class="overlay-icon animate-bounce" style="animation-delay: 0s;"><i class="fas fa-video text-neon-blue"></i></div>
-                <div class="overlay-icon animate-bounce" style="animation-delay: 0.2s;"><i class="fas fa-microphone text-neon-pink"></i></div>
-                <div class="overlay-icon animate-bounce" style="animation-delay: 0.4s;"><i class="fas fa-comments text-neon"></i></div>
+                <div class="overlay-icon animate-bounce" style="animation-delay: 0s;"><svg class="ui-icon text-neon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-4v12l-6-4"/></svg></div>
+                <div class="overlay-icon animate-bounce" style="animation-delay: 0.2s;"><svg class="ui-icon text-neon-pink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></div>
+                <div class="overlay-icon animate-bounce" style="animation-delay: 0.4s;"><svg class="ui-icon text-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11a8 8 0 0 1-8 8H8l-5 3 1-6a8 8 0 1 1 17-5Z"/><path d="M8 10h8m-8 4h5"/></svg></div>
             </div>
         </div>
     </div>
@@ -67,7 +41,7 @@
                 <!-- لوگو و وضعیت در سمت راست (چون dir=rtl) -->
                 <div class="logo-section flex items-center gap-3">
                     <div class="logo w-10 h-10">
-                        <img src="favicon.png" alt="RemoteVM Logo" loading="lazy" class="w-full h-full object-contain">
+                        <img src="favicon.png" alt="RemoteVM Logo" loading="eager" class="w-full h-full object-contain">
                     </div>
                     <h1 class="text-2xl font-bold bg-gradient-to-r from-neon-blue to-neon-pink bg-clip-text text-transparent">R.V.M</h1>
                     <div id="statusIndicator" class="status-indicator w-3 h-3 rounded-full bg-gray-600" aria-label="وضعیت تماس"></div>
@@ -76,11 +50,11 @@
                 <!-- دکمه‌ها در سمت چپ (راست در RTL) -->
                 <div class="header-actions flex items-center gap-3">
                     <button id="themeToggle" class="btn btn-neutral p-2" aria-label="تغییر تم">
-                        <i class="fas fa-moon"></i>
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>
                     </button>
                     <!-- دکمه همبرگری در سمت راست (هماهنگ با منو) -->
                     <button id="menuToggle" class="menu-toggle p-2" type="button" aria-label="باز کردن منو" aria-controls="mobileMenu" aria-expanded="false">
-                        <i class="fas fa-bars"></i>
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
                     </button>
                 </div>
             </div>
@@ -92,26 +66,26 @@
     <div id="menuOverlay" class="fixed inset-0 bg-black/70 z-40 opacity-0 invisible transition-all duration-300 pointer-events-none"></div>
 
     <!-- Mobile Menu -->
-    <nav id="mobileMenu" aria-label="منوی اصلی" class="fixed top-0 right-0 h-full w-64 bg-black/90 backdrop-blur-xl z-50 transform translate-x-full transition-transform duration-300 overflow-y-auto">
+    <nav id="mobileMenu" aria-label="منوی اصلی" class="fixed top-0 right-0 h-full w-64 bg-black/90 backdrop-blur-xl z-50 transition-transform duration-300 overflow-y-auto">
         <div class="p-6">
             <!-- دکمه بستن + عنوان -->
             <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
                 <h3 class="text-lg font-bold text-neon-blue">منو</h3>
                 <button id="closeMenuBtn" class="text-white hover:text-neon-pink transition text-xl w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10">
-                    <i class="fas fa-times"></i>
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
                 </button>
             </div>
 
             <ul class="space-y-4">
-                <li><a href="https://remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><i class="fas fa-home"></i> خانه</a></li>
-                <li><a href="https://remotevm.ir/remotevm-tut.html" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><i class="fas fa-book"></i> راهنما</a></li>
-                <li><a href="https://call.remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><i class="fas fa-video"></i> تماس تصویری</a></li>
-                <li><a href="https://about.remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><i class="fas fa-info-circle"></i> درباره ما</a></li>
-                <li><a href="https://room.remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><i class="fas fa-users-cog"></i> پنل حرفه‌ای</a></li>
-                <li><a href="https://seccam.remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><i class="fas fa-eye"></i> Security Cam</a></li>
-                <li><a href="https://class.remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><i class="fas fa-chalkboard-teacher"></i> ساخت کلاس آنلاین</a></li>
-                <li><a href="https://linkgen.remotevm.ir/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><i class="fa-solid fa-sliders"></i> مولد لینک</a></li>
-                <li><a href="https://remotevm.ir/product" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><i class="fas fa-box-open"></i> محصولات</a></li>
+                <li><a href="https://remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 11 10-8 10 8M5 9v12h14V9M9 21v-8h6v8"/></svg> خانه</a></li>
+                <li><a href="https://remotevm.ir/remotevm-tut.html" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h13a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3Zm0 14a3 3 0 0 1 3-2h13"/></svg> راهنما</a></li>
+                <li><a href="https://call.remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-4v12l-6-4"/></svg> تماس تصویری</a></li>
+                <li><a href="https://about.remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg> درباره ما</a></li>
+                <li><a href="https://room.remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M2 19v-2a7 7 0 0 1 11-5"/><circle cx="17" cy="16" r="4"/><path d="M17 10v2m0 8v2m-6-6h2m8 0h2"/></svg> پنل حرفه‌ای</a></li>
+                <li><a href="https://seccam.remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> Security Cam</a></li>
+                <li><a href="https://class.remotevm.ir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h14v13H11M12 7h7m-7 4h5"/><circle cx="5" cy="10" r="2.5"/><path d="M1 21v-3a4 4 0 0 1 8 0v3m0-5 4-4"/></svg> ساخت کلاس آنلاین</a></li>
+                <li><a href="https://linkgen.remotevm.ir/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg> مولد لینک</a></li>
+                <li><a href="https://remotevm.ir/product" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neon-blue hover:text-neon-pink transition"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 9-5 9 5-9 5Zm0 0v9l9 5 9-5V8m-9 5v9M3 8l-2 4 8 5 3-4m9-5 2 4-8 5-3-4"/></svg> محصولات</a></li>
             </ul>
         </div>
     </nav>
@@ -148,19 +122,19 @@
                     <!-- Controls -->
                     <div class="controls-grid grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
                         <button id="startCallBtn" class="btn btn-primary" aria-label="شروع کنید" data-tooltip="شروع جلسه جدید">
-                            <i class="fas fa-play"></i> شروع کنید
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 4 14 8-14 8Z" fill="currentColor" stroke="none"/></svg> شروع کنید
                         </button>
                         <button id="fullscreenBtn" class="btn btn-neutral hidden" aria-label="تمام‌صفحه">
-                            <i class="fas fa-expand"></i> تمام‌صفحه
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg> تمام‌صفحه
                         </button>
                         <button id="resetCallBtn" class="btn btn-neutral hidden" aria-label="ریست اتصال">
-                            <i class="fas fa-sync"></i> ریست اتصال
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 8a9 9 0 0 0-15-2L2 9m0-6v6h6m-4 7a9 9 0 0 0 15 2l3-3m0 6v-6h-6"/></svg> ریست اتصال
                         </button>                        
                         <button id="stopCallBtn" class="btn btn-secondary hidden" aria-label="توقف تماس">
-                            <i class="fas fa-stop"></i> توقف تماس
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg> توقف تماس
                         </button>
                         <button id="muteBtn" class="btn btn-warning hidden" aria-label="بی‌صدا کردن">
-                            <i class="fas fa-microphone"></i> بی‌صدا
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg> بی‌صدا
                         </button>
                     </div>
 
@@ -179,7 +153,7 @@
 
                         <div class="flex items-center gap-3 w-full max-w-xs justify-between">
                             <label for="conferenceCheckbox" class="toggle-label flex items-center gap-2 cursor-pointer text-sm md:text-base">
-                                <i class="fas fa-users"></i> <span>حالت کنفرانس</span>
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></svg> <span>حالت کنفرانس</span>
                             </label>
                             <label class="toggle-switch">
                                 <input type="checkbox" id="conferenceCheckbox">
@@ -189,7 +163,7 @@
 
                         <div class="flex items-center gap-3 w-full max-w-xs justify-between opacity-50">
                             <label for="selfviewCheckbox" class="toggle-label flex items-center gap-2 cursor-pointer text-sm md:text-base">
-                                <i class="fas fa-user-circle"></i> <span> Selfview</span>
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M5 19a7 7 0 0 1 14 0"/></svg> <span> Selfview</span>
                             </label>
                             <label class="toggle-switch">
                                 <input type="checkbox" id="selfviewCheckbox" disabled>
@@ -201,19 +175,19 @@
                     <!-- Advanced Settings -->
                     <button id="advancedSettingsToggle" class="btn btn-neutral advanced-toggle w-full mb-6">
                         <span>تنظیمات بیشتر</span>
-                        <i class="fas fa-chevron-down ml-2"></i>
+                        <svg class="ui-icon ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg>
                     </button>
 
                     <div id="advancedSettingsPanel" class="hidden advanced-panel space-y-6 mb-8">
                         <!-- Stereo, Codec, Bitrate, Devices -->
                         <div class="toggle-group">
-                            <label for="stereoCheckbox" class="toggle-label"><i class="fas fa-volume-high"></i> صدای استریو</label>
+                            <label for="stereoCheckbox" class="toggle-label"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg> صدای استریو</label>
                             <label class="toggle-switch"><input type="checkbox" id="stereoCheckbox"><span class="toggle-slider"></span></label>
                         </div>
                         <!-- حذف رابط کاربری — دقیقاً مثل صدای استریو -->
                         <div class="flex items-center justify-between w-full mb-4">
                             <label for="uiCheckbox" class="flex items-center gap-2 cursor-pointer text-sm md:text-base text-gray-300">
-                                <i class="fas fa-eye-slash text-purple-400"></i>
+                                <svg class="ui-icon text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3l18 18M10 5h2c6 0 10 7 10 7a18 18 0 0 1-4 4M6 7a18 18 0 0 0-4 5s4 7 10 7c1 0 2 0 3-1"/></svg>
                                 <span>حذف رابط کاربری</span>
                             </label>
                             <label class="toggle-switch">
@@ -274,7 +248,7 @@
                         <label for="obsLink" class="form-label">لینک OBS:</label>
                         <div class="link-input-group flex gap-2">
                             <input type="text" id="obsLink" class="link-input flex-1" readonly>
-                            <button id="copyLinkBtn" class="btn btn-neutral"><i class="fas fa-copy"></i></button>
+                            <button id="copyLinkBtn" class="btn btn-neutral"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
                         </div>
                         <p id="copyMessage" class="message success hidden text-green-400 text-sm mt-1"></p>
                         <p id="errorMessage" class="message error hidden text-red-400 text-sm mt-1"></p>
@@ -284,7 +258,7 @@
                         <label for="inviteLink" class="form-label">لینک دعوت:</label>
                         <div class="link-input-group flex gap-2">
                             <input type="text" id="inviteLink" class="link-input flex-1" readonly>
-                            <button id="copyInviteBtn" class="btn btn-neutral"><i class="fas fa-copy"></i></button>
+                            <button id="copyInviteBtn" class="btn btn-neutral"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
                         </div>
                         <p id="copyInviteMessage" class="message success hidden text-green-400 text-sm mt-1"></p>
                         <p id="errorInviteMessage" class="message error hidden text-red-400 text-sm mt-1"></p>
@@ -307,7 +281,7 @@
                     RemoteVM مجموعه‌ای از ابزارها و خدمات مرتبط با انتقال تصویر، تماس تصویری و ارتباطات آنلاین را ارائه می‌کند. در کنار سرویس‌های نرم‌افزاری، تجهیزات و محتوای آموزشی مرتبط نیز از طریق بخش محصولات معرفی می‌شوند.
                 </p>
                 <a href="https://about.remotevm.ir/docs" class="btn btn-primary about-btn" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-book-open"></i> مشاهده مستندات
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg> مشاهده مستندات
                 </a>
             </section>
 
@@ -319,17 +293,17 @@
                         <h2 id="home-products-title" class="section-title text-3xl md:text-4xl font-bold mb-3">محصولات و تجهیزات RemoteVM</h2>
                         <p class="home-products-intro">تجهیزات انتقال تصویر و محتوای آموزشی مرتبط را در این بخش ببینید.</p>
                     </div>
-                    <a href="product/" class="home-products-all">مشاهده همه محصولات <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                    <a href="product/" class="home-products-all">مشاهده همه محصولات <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a>
                 </div>
                 <div class="home-products-carousel">
-                    <button class="home-products-control" type="button" data-home-products-prev aria-label="نمایش محصولات قبلی"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                    <button class="home-products-control" type="button" data-home-products-prev aria-label="نمایش محصولات قبلی"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
                     <div class="home-products-track" id="homeProductsTrack" tabindex="0" aria-label="فهرست افقی محصولات">
                         <article class="home-product-card">
                             <a class="home-product-media" href="product/کارت-کپچر-hdmi-edid-and-webcam-emulator.html"><img src="product/RemoteVm-capture-card-V1-03.jpg" alt="کارت کپچر HDMI با EDID" loading="lazy"></a>
                             <div class="home-product-content">
                                 <h3>کارت کپچر HDMI با EDID</h3>
                                 <p>کارت کپچر HDMI به USB با شبیه‌ساز EDID برای کاربردهای تصویری و استریمینگ.</p>
-                                <a class="home-product-link" href="product/کارت-کپچر-hdmi-edid-and-webcam-emulator.html">مشاهده جزئیات <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                                <a class="home-product-link" href="product/کارت-کپچر-hdmi-edid-and-webcam-emulator.html">مشاهده جزئیات <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a>
                             </div>
                         </article>
                         <article class="home-product-card">
@@ -338,7 +312,7 @@
                                 <div class="home-product-status" role="status">ناموجود</div>
                                 <h3>مینی سرور انتقال تصویر</h3>
                                 <p>معرفی مینی سرور RemoteVM برای انتقال تصویر و کاربردهای استریمینگ.</p>
-                                <a class="home-product-link" href="product/mini-server.html">مشاهده جزئیات <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                                <a class="home-product-link" href="product/mini-server.html">مشاهده جزئیات <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a>
                             </div>
                         </article>
                         <article class="home-product-card">
@@ -346,20 +320,20 @@
                             <div class="home-product-content">
                                 <h3>کارت کپچر HDMI با ورودی و خروجی صدا</h3>
                                 <p>کارت کپچر با ورودی میکروفون، خروجی هدفون و قابلیت EDID.</p>
-                                <a class="home-product-link" href="product/کارت-کپچر-hdmi-edid-and-webcam-emulator2.html">مشاهده جزئیات <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                                <a class="home-product-link" href="product/کارت-کپچر-hdmi-edid-and-webcam-emulator2.html">مشاهده جزئیات <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a>
                             </div>
                         </article>
                         <article class="home-product-card home-product-course">
-                            <div class="home-product-course-art" aria-hidden="true"><i class="fas fa-graduation-cap"></i><span>VMware</span><small>Home Edition</small></div>
+                            <div class="home-product-course-art" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg><span>VMware</span><small>Home Edition</small></div>
                             <div class="home-product-content">
                                 <span class="home-product-course-label">دوره آموزشی</span>
                                 <h3>آموزش ریموت VMware برای Home Edition</h3>
                                 <p>دوره مقدماتی پنج‌جلسه‌ای؛ جزئیات و ثبت‌نام از طریق مکتب‌خونه.</p>
-                                <a class="home-product-link" href="product/آموزش-ریموت-vmware-home-edition.html">معرفی دوره <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                                <a class="home-product-link" href="product/آموزش-ریموت-vmware-home-edition.html">معرفی دوره <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a>
                             </div>
                         </article>
                     </div>
-                    <button class="home-products-control" type="button" data-home-products-next aria-label="نمایش محصولات بعدی"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                    <button class="home-products-control" type="button" data-home-products-next aria-label="نمایش محصولات بعدی"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
                 </div>
             </section>
         </div>
