@@ -1,10 +1,10 @@
-@font-face {
+/* @font-face {
     font-family: 'Vazirmatn';
     src: url('./fonts/Vazirmatn.woff2') format('woff2');
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
-}
+} */
 .ui-icon { display: inline-block; width: 1em; height: 1em; flex-shrink: 0; vertical-align: -0.125em; }
 .feature-icon.ui-icon { width: 1em; height: 1em; }
 
@@ -12,7 +12,7 @@
             display: flex !important; /* همیشه نمایش داده بشه */
         }
         body {
-            font-family: 'Vazirmatn', sans-serif;
+            font-family: 'Vazirmatn UI FD', sans-serif;
             background: var(--dark-bg, linear-gradient(135deg, #07102e 0%, #13173a 100%));
             color: white;
             overflow-x: hidden;
