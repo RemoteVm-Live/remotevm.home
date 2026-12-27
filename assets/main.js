@@ -112,6 +112,22 @@ document.querySelectorAll('.toggle-switch input').forEach(toggle => {
     });
 });
 
+
+// Independent, accessible link-card accordions.
+document.querySelectorAll('.link-card-trigger[aria-controls]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+        const panelId = trigger.getAttribute('aria-controls');
+        const panel = document.getElementById(panelId);
+        const card = trigger.closest('.link-card');
+        if (!panel || !card) return;
+
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        trigger.setAttribute('aria-expanded', String(!isExpanded));
+        panel.setAttribute('aria-hidden', String(isExpanded));
+        card.classList.toggle('link-card--open', !isExpanded);
+    });
+});
+
 // Micro Interactions
 document.querySelectorAll('.micro-animation').forEach(el => {
     el.addEventListener('mouseenter', () => el.style.transform = 'rotate(5deg) scale(1.1)');
@@ -185,8 +201,18 @@ if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
     }).catch(err => console.warn('مشکل در دسترسی به دستگاه‌های ورودی/خروجی:', err));
 }
 
-// Enable/Disable Selfview based on Conference mode
+// Keep the visible mode label synchronized with the conference toggle.
+const conferenceModeLabel = document.getElementById('conferenceModeLabel');
+function updateConferenceModeLabel() {
+    if (conferenceModeLabel) {
+        conferenceModeLabel.textContent = conferenceCheckbox.checked ? 'کنفرانس' : 'انتقال تصویر';
+    }
+}
+updateConferenceModeLabel();
+
+// Enable/Disable Selfview based on Conference mode.
 conferenceCheckbox.addEventListener('change', () => {
+    updateConferenceModeLabel();
     selfviewCheckbox.disabled = !conferenceCheckbox.checked;
     if (!conferenceCheckbox.checked) {
         selfviewCheckbox.checked = false;
