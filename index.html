@@ -258,6 +258,10 @@
                         </div>
                         <iframe id="vdoFrame" allow="camera; microphone; fullscreen; display-capture; autoplay" title="استودیو انتقال تصویر" src="" loading="eager" class="w-full" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     </div>
+                    <div id="viewerConnectionStatus" class="viewer-connection-status is-unknown hidden" role="status" aria-live="polite">
+                        <span class="viewer-status-light" aria-hidden="true"></span>
+                        <span id="viewerConnectionLabel">Checking connection…</span>
+                    </div>
 
                     <!-- OBS & Invite Links -->
                     <section id="obsSection" class="link-section hidden mb-6">

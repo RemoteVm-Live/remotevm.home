@@ -253,13 +253,56 @@ let isMuted = false;
 let connectionState = {
     iframeLoaded: false,
     roomJoined: false,
-    pushConnected: false,
-    viewConnected: false,
-    mediaConnected: false,
+    sessionReady: false,
     connectionFailed: false
 };
-let connectionTimers = { iframe: null, room: null, media: null };
+let connectionTimers = { iframe: null, room: null };
 let connectionAttempt = 0;
+const connectedViewerPeers = new Set();
+let viewerStatusTimer = null;
+
+function setViewerConnectionStatus(state) {
+    const status = document.getElementById('viewerConnectionStatus');
+    const label = document.getElementById('viewerConnectionLabel');
+    if (!status || !label) return;
+    status.classList.remove('is-unknown', 'is-connected', 'is-disconnected');
+    status.classList.add(`is-${state}`);
+    const labels = {
+        unknown: 'Checking connection…',
+        connected: 'Connected',
+        disconnected: 'No viewers connected'
+    };
+    label.textContent = labels[state] || labels.unknown;
+}
+
+function clearViewerStatusTimer() {
+    if (viewerStatusTimer) clearTimeout(viewerStatusTimer);
+    viewerStatusTimer = null;
+}
+
+function updateViewerConnectionStatus() {
+    clearViewerStatusTimer();
+    setViewerConnectionStatus(connectedViewerPeers.size > 0 ? 'connected' : 'disconnected');
+}
+
+function resetViewerConnectionStatus() {
+    clearViewerStatusTimer();
+    connectedViewerPeers.clear();
+    setViewerConnectionStatus('unknown');
+}
+
+function markSessionReady(message) {
+    if (connectionState.connectionFailed) return;
+    connectionState.sessionReady = true;
+    if (connectionTimers.room) clearTimeout(connectionTimers.room);
+    connectionTimers.room = null;
+    loadingOverlay.classList.add('hidden');
+    errorMessage.classList.add('hidden');
+    statusIndicator.classList.remove('status-inactive');
+    statusIndicator.classList.add('status-active');
+    setLoadingStatus(message);
+    console.info('[RemoteVM call] SESSION_READY', connectionState);
+}
 
 function clearConnectionTimers() {
     Object.values(connectionTimers).forEach(timer => {
@@ -285,23 +328,6 @@ function setConnectionFailure(code, message) {
     console.error('[RemoteVM call]', code, message, connectionState);
 }
 
-function evaluateMediaConnection() {
-    const mediaReady = isConference
-        ? (connectionState.pushConnected || connectionState.viewConnected)
-        : connectionState.pushConnected;
-
-    const roomReady = !isConference || connectionState.roomJoined;
-    if (!roomReady || !mediaReady || connectionState.connectionFailed) return;
-
-    connectionState.mediaConnected = true;
-    clearConnectionTimers();
-    loadingOverlay.classList.add('hidden');
-    errorMessage.classList.add('hidden');
-    statusIndicator.classList.remove('status-inactive');
-    statusIndicator.classList.add('status-active');
-    setLoadingStatus('ارتباط رسانه‌ای برقرار شد');
-    console.info('[RemoteVM call] MEDIA_CONNECTED', connectionState);
-}
 
 function injectMobileVdoStyles() {
     // VDO.Ninja's IFrame API supports the { style: CSS } postMessage command.
@@ -337,14 +363,8 @@ function injectMobileVdoStyles() {
 function setupIframeLoadHandler() {
     const attempt = ++connectionAttempt;
     clearConnectionTimers();
-    connectionState = {
-        iframeLoaded: false,
-        roomJoined: false,
-        pushConnected: false,
-        viewConnected: false,
-        mediaConnected: false,
-        connectionFailed: false
-    };
+    resetViewerConnectionStatus();
+    connectionState = { iframeLoaded: false, roomJoined: false, sessionReady: false, connectionFailed: false };
     isIframeLoaded = false;
     loadingOverlay.classList.remove('hidden');
     errorMessage.classList.add('hidden');
@@ -357,31 +377,39 @@ function setupIframeLoadHandler() {
         isIframeLoaded = true;
         connectionState.iframeLoaded = true;
         injectMobileVdoStyles();
-        setLoadingStatus('سرویس بارگذاری شد؛ در حال ورود به اتاق…');
         if (connectionTimers.iframe) clearTimeout(connectionTimers.iframe);
         connectionTimers.iframe = null;
-        if (isConference && !connectionState.roomJoined) {
-            connectionTimers.room = setTimeout(() => {
-                if (attempt === connectionAttempt && !connectionState.roomJoined) {
-                    setConnectionFailure('ROOM_JOIN_TIMEOUT', 'ورود به اتاق در زمان مقرر تأیید نشد.');
-                }
-            }, 30000);
-        } else if (!isConference && !connectionState.mediaConnected) {
-            connectionTimers.media = setTimeout(() => {
-                if (attempt === connectionAttempt && !connectionState.mediaConnected) {
-                    setConnectionFailure('PUSH_CONNECTION_TIMEOUT', 'اتصال رسانه ارسالی تأیید نشد.');
-                }
-            }, 45000);
+
+        if (isConference) {
+            setLoadingStatus('سرویس بارگذاری شد؛ در حال ورود به اتاق…');
+            if (!connectionState.roomJoined) {
+                connectionTimers.room = setTimeout(() => {
+                    if (attempt === connectionAttempt && !connectionState.roomJoined) {
+                        setConnectionFailure('ROOM_JOIN_TIMEOUT', 'ورود به اتاق در زمان مقرر تأیید نشد.');
+                    }
+                }, 30000);
+            }
+        } else {
+            markSessionReady('استودیو بارگذاری شد؛ در انتظار اتصال بیننده…');
         }
+
+        // No viewer is a normal state, not a publisher connection failure.
+        viewerStatusTimer = setTimeout(() => {
+            if (attempt === connectionAttempt && connectedViewerPeers.size === 0) {
+                setViewerConnectionStatus('disconnected');
+            }
+        }, 2500);
     };
 
     vdoFrame.onerror = function () {
         if (attempt !== connectionAttempt) return;
+        setViewerConnectionStatus('unknown');
         setConnectionFailure('IFRAME_LOAD_ERROR', 'بارگذاری سند استودیو با خطا مواجه شد.');
     };
 
     connectionTimers.iframe = setTimeout(() => {
         if (attempt === connectionAttempt && !connectionState.iframeLoaded) {
+            setViewerConnectionStatus('unknown');
             setConnectionFailure('IFRAME_LOAD_TIMEOUT', 'بارگذاری iframe استودیو در مهلت تعیین‌شده تکمیل نشد.');
         }
     }, 20000);
@@ -428,6 +456,7 @@ startCallBtn.addEventListener('click', () => {
         callContainer.classList.remove('hidden');
         loadingOverlay.classList.remove('hidden');
         obsSection.classList.remove('hidden');
+        document.getElementById('viewerConnectionStatus')?.classList.remove('hidden');
         updateCallLinks(startCallBtn, true);
         startCallBtn.classList.add('hidden');
         stopCallBtn.classList.remove('hidden');
@@ -449,6 +478,8 @@ startCallBtn.addEventListener('click', () => {
 stopCallBtn.addEventListener('click', () => {
     try {
         clearConnectionTimers();
+        clearViewerStatusTimer();
+        connectedViewerPeers.clear();
         connectionAttempt++;
         vdoFrame.onload = null;
         vdoFrame.onerror = null;
@@ -458,6 +489,8 @@ stopCallBtn.addEventListener('click', () => {
         loadingOverlay.classList.add('hidden');
         callContainer.classList.add('hidden');
         obsSection.classList.add('hidden');
+        document.getElementById('viewerConnectionStatus')?.classList.add('hidden');
+        setViewerConnectionStatus('unknown');
         inviteSection.classList.add('hidden');
         startCallBtn.classList.remove('hidden');
         stopCallBtn.classList.add('hidden');
@@ -473,8 +506,7 @@ stopCallBtn.addEventListener('click', () => {
         baseIframeUrl = '';
         isIframeLoaded = false;
         connectionState = {
-            iframeLoaded: false, roomJoined: false, pushConnected: false,
-            viewConnected: false, mediaConnected: false, connectionFailed: false
+            iframeLoaded: false, roomJoined: false, sessionReady: false, connectionFailed: false
         };
         isMuted = false;
         selfviewCheckbox.checked = false;
@@ -524,8 +556,8 @@ fullscreenBtn.addEventListener('click', () => {
 });
 
 muteBtn.addEventListener('click', () => {
-    if (!connectionState.mediaConnected) {
-        errorMessage.textContent = 'تا زمان برقراری ارتباط رسانه‌ای امکان تغییر میکروفون وجود ندارد.';
+    if (!connectionState.sessionReady) {
+        errorMessage.textContent = 'تا زمان آماده شدن استودیو امکان تغییر میکروفون وجود ندارد.';
         errorMessage.classList.remove('hidden');
         setTimeout(() => errorMessage.classList.add('hidden'), 3000);
         return;
@@ -611,66 +643,31 @@ copyInviteBtn.addEventListener('click', () => {
 window.addEventListener('message', (event) => {
     if (!vdoFrame || event.source !== vdoFrame.contentWindow) return;
     if (event.origin !== VIDEO_SERVER_ORIGIN) return;
-
     try {
         const data = event.data;
-        if (!data || typeof data !== 'object' || typeof data.action !== 'string') {
-            if (data && typeof data === 'object' && typeof data.isMuted === 'boolean') {
-                isMuted = data.isMuted;
-                muteBtn.innerHTML = isMuted
-                    ? uiIcon('microphone-slash') + ' باصدا'
-                    : uiIcon('microphone') + ' بی‌صدا';
+        if (!data || typeof data !== 'object') return;
+        if (typeof data.action === 'string') {
+            switch (data.action) {
+                case 'joining-room':
+                    setLoadingStatus('در حال ورود به اتاق…');
+                    break;
+                case 'guest-connected':
+                case 'director-connected':
+                    connectionState.roomJoined = true;
+                    markSessionReady('ورود به اتاق تأیید شد؛ استودیو آماده است.');
+                    break;
+                case 'push-connection':
+                    // The local iframe is the publisher (?push=...). Track
+                    // its outgoing peer links to know whether a viewer is connected.
+                    if (typeof data.value === 'boolean') {
+                        const peerId = data.UUID || data.streamID || 'unknown-peer';
+                        if (data.value) connectedViewerPeers.add(peerId);
+                        else connectedViewerPeers.delete(peerId);
+                        updateViewerConnectionStatus();
+                    }
+                    break;
             }
-            return;
         }
-
-        switch (data.action) {
-            case 'joining-room':
-                setLoadingStatus('در حال ورود به اتاق…');
-                break;
-            case 'guest-connected':
-            case 'director-connected':
-                connectionState.roomJoined = true;
-                setLoadingStatus('ورود به اتاق تأیید شد؛ در حال برقراری ارتباط رسانه‌ای…');
-                if (connectionTimers.room) clearTimeout(connectionTimers.room);
-                connectionTimers.room = null;
-                if (!connectionState.mediaConnected) {
-                    if (connectionTimers.media) clearTimeout(connectionTimers.media);
-                    const attempt = connectionAttempt;
-                    connectionTimers.media = setTimeout(() => {
-                        if (attempt === connectionAttempt && !connectionState.mediaConnected) {
-                            setConnectionFailure('MEDIA_CONNECTION_TIMEOUT', 'اتصال رسانه‌ای برقرار نشد.');
-                        }
-                    }, 45000);
-                }
-                evaluateMediaConnection();
-                break;
-            case 'push-connection':
-            case 'view-connection':
-                if (typeof data.value === 'boolean') {
-                    if (data.action === 'push-connection') {
-                        connectionState.pushConnected = data.value;
-                    } else {
-                        connectionState.viewConnected = data.value;
-                    }
-
-                    const expectedMediaStillAvailable = isConference
-                        ? (connectionState.pushConnected || connectionState.viewConnected)
-                        : connectionState.pushConnected;
-
-                    if (!data.value && connectionState.mediaConnected && !expectedMediaStillAvailable) {
-                        connectionState.mediaConnected = false;
-                        const code = data.action === 'push-connection'
-                            ? 'PUSH_CONNECTION_LOST'
-                            : 'VIEW_CONNECTION_LOST';
-                        setConnectionFailure(code, 'ارتباط رسانه‌ای مورد انتظار قطع شد.');
-                    } else {
-                        evaluateMediaConnection();
-                    }
-                }
-                break;
-        }
-
         if (typeof data.isMuted === 'boolean') {
             isMuted = data.isMuted;
             muteBtn.innerHTML = isMuted
