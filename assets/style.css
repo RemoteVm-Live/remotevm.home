@@ -617,10 +617,25 @@
         }
         /* استایل یکنواخت برای تگ‌های داخل پنل پیشرفته */
         #advancedSettingsPanel .toggle-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            min-height: 44px;
             background: transparent;
             border: none;
             padding: 0;
-            gap: 0;
+            gap: 12px;
+        }
+
+        #advancedSettingsPanel .toggle-group .toggle-label {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #advancedSettingsPanel .toggle-group .toggle-switch {
+            flex: 0 0 52px;
+            margin-inline-start: auto;
         }
 
 
