@@ -119,6 +119,8 @@ document.querySelectorAll('.micro-animation').forEach(el => {
 });
 
 // Call Logic
+const VIDEO_SERVER_ORIGIN = 'https://server.online-exam.ir';
+const VIDEO_SERVER_BASE_URL = `${VIDEO_SERVER_ORIGIN}/`;
 const startCallBtn = document.getElementById('startCallBtn');
 const stopCallBtn = document.getElementById('stopCallBtn');
 const resetCallBtn = document.getElementById('resetCallBtn');
@@ -220,7 +222,7 @@ function getParams(isViewer = false) {
 function updateUrlParams(baseUrl, newParams) {
     if (!baseUrl) return '';
     try {
-        const url = new URL(baseUrl, 'https://live.remotevm.ir/');
+        const url = new URL(baseUrl, VIDEO_SERVER_BASE_URL);
         const searchParams = new URLSearchParams(url.search);
         for (const key of Array.from(searchParams.keys())) {
             if (key !== 'room' && key !== 'push' && key !== 'view' && key !== 'scene') {
@@ -228,8 +230,7 @@ function updateUrlParams(baseUrl, newParams) {
             }
         }
         if (newParams) {
-            const paramsString = newParams.replace(/^&/, '&wss=wss://vdo-signaling-relay-v2.hucanna-shop.workers.dev/ws&');
-            const newSearchParams = new URLSearchParams(paramsString);
+            const newSearchParams = new URLSearchParams(newParams.replace(/^&/, ''));
             for (const [key, value] of newSearchParams) {
                 searchParams.set(key, value);
             }
@@ -342,9 +343,14 @@ function setupIframeLoadHandler() {
         }
     };
 
+    vdoFrame.onerror = function () {
+        if (attempt !== connectionAttempt) return;
+        setConnectionFailure('IFRAME_LOAD_ERROR', 'بارگذاری سند استودیو با خطا مواجه شد.');
+    };
+
     connectionTimers.iframe = setTimeout(() => {
         if (attempt === connectionAttempt && !connectionState.iframeLoaded) {
-            setConnectionFailure('IFRAME_LOAD_TIMEOUT', 'سرویس تماس بارگذاری نشد.');
+            setConnectionFailure('IFRAME_LOAD_TIMEOUT', 'بارگذاری iframe استودیو در مهلت تعیین‌شده تکمیل نشد.');
         }
     }, 20000);
 }
@@ -356,13 +362,13 @@ function updateCallLinks(changedElement, isStart = false) {
     if ((isConferenceChange && newIsConference !== isConference) || isStart) {
         isConference = newIsConference;
         if (isConference) {
-            baseIframeUrl = `https://live.remotevm.ir/?room=${currentID}`;
-            baseObsUrl = `https://live.remotevm.ir/?room=${currentID}&scene=0`;
-            baseInviteUrl = `https://live.remotevm.ir/?room=${currentID}`;
+            baseIframeUrl = `${VIDEO_SERVER_BASE_URL}?room=${currentID}`;
+            baseObsUrl = `${VIDEO_SERVER_BASE_URL}?room=${currentID}&scene=0`;
+            baseInviteUrl = `${VIDEO_SERVER_BASE_URL}?room=${currentID}`;
             inviteSection.classList.remove('hidden');
         } else {
-            baseIframeUrl = `https://live.remotevm.ir/?push=${currentID}`;
-            baseObsUrl = `https://live.remotevm.ir/?view=${currentID}`;
+            baseIframeUrl = `${VIDEO_SERVER_BASE_URL}?push=${currentID}`;
+            baseObsUrl = `${VIDEO_SERVER_BASE_URL}?view=${currentID}`;
             baseInviteUrl = '';
             inviteSection.classList.add('hidden');
             selfviewCheckbox.checked = false;
@@ -413,6 +419,7 @@ stopCallBtn.addEventListener('click', () => {
         clearConnectionTimers();
         connectionAttempt++;
         vdoFrame.onload = null;
+        vdoFrame.onerror = null;
         vdoFrame.src = '';
         obsLink.value = '';
         inviteLink.value = '';
@@ -494,7 +501,7 @@ muteBtn.addEventListener('click', () => {
     try {
         isMuted = !isMuted;
         muteBtn.innerHTML = isMuted ? uiIcon('microphone-slash') + ' باصدا' : uiIcon('microphone') + ' بی‌صدا';
-        vdoFrame.contentWindow.postMessage({ mute: isMuted }, 'https://live.remotevm.ir');
+        vdoFrame.contentWindow.postMessage({ mute: isMuted }, VIDEO_SERVER_ORIGIN);
     } catch (err) {
         console.error('خطا در تغییر وضعیت بی‌صدا:', err);
         errorMessage.textContent = 'خطا در تغییر وضعیت میکروفون.';
@@ -571,7 +578,7 @@ copyInviteBtn.addEventListener('click', () => {
 
 window.addEventListener('message', (event) => {
     if (!vdoFrame || event.source !== vdoFrame.contentWindow) return;
-    if (event.origin !== 'https://live.remotevm.ir') return;
+    if (event.origin !== VIDEO_SERVER_ORIGIN) return;
 
     try {
         const data = event.data;
