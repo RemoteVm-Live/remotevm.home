@@ -114,7 +114,7 @@ document.querySelectorAll('.toggle-switch input').forEach(toggle => {
 
 
 // Independent, accessible link-card accordions.
-document.querySelectorAll('.link-card-trigger[aria-controls]').forEach(trigger => {
+document.querySelectorAll('.link-card-help-trigger[aria-controls]').forEach(trigger => {
     trigger.addEventListener('click', () => {
         const panelId = trigger.getAttribute('aria-controls');
         const panel = document.getElementById(panelId);
