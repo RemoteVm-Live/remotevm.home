@@ -1343,3 +1343,70 @@ body.light-mode .link-copy-btn {
 @media (prefers-reduced-motion: reduce) {
     .link-copy-btn { transition: none; }
 }
+
+
+/* Accessible independent accordions for OBS and guest links. */
+.link-card { padding: .25rem 1rem; }
+.link-card-trigger {
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .75rem 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: right;
+    cursor: pointer;
+}
+.link-card-trigger:focus-visible {
+    outline: 2px solid var(--primary, #667eea);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+.link-card-trigger .link-card-title { margin: 0; }
+.link-card-chevron {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    transition: transform 180ms ease;
+}
+.link-card--open .link-card-chevron { transform: rotate(180deg); }
+.link-card-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 220ms ease, opacity 180ms ease;
+}
+.link-card--open .link-card-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+.link-card-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+}
+.link-card--open .link-card-panel-inner {
+    padding: 0 0 .9rem;
+}
+.link-card-panel .link-card-help { margin: .15rem 0 .65rem; }
+.link-card-panel .link-card-path {
+    display: inline-block;
+    margin: 0 0 .8rem;
+    padding: .3rem .55rem;
+    border: 1px solid var(--border-dark);
+    border-radius: 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .76rem;
+}
+body.light-mode .link-card-panel .link-card-path { border-color: var(--border-light); }
+@media (max-width: 520px) {
+    .link-card { padding-inline: .85rem; }
+    .link-card-trigger { min-height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .link-card-panel, .link-card-chevron { transition: none; }
+}
