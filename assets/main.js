@@ -308,7 +308,7 @@ function clearConnectionTimers() {
     Object.values(connectionTimers).forEach(timer => {
         if (timer) clearTimeout(timer);
     });
-    connectionTimers = { iframe: null, room: null, media: null };
+    connectionTimers = { iframe: null, room: null };
 }
 
 function setLoadingStatus(message) {
