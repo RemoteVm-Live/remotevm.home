@@ -258,6 +258,8 @@ let connectionState = {
 };
 let connectionTimers = { iframe: null, room: null };
 let connectionAttempt = 0;
+let iframeLoadHandler = null;
+let iframeErrorHandler = null;
 const connectedViewerPeers = new Set();
 let viewerStatusTimer = null;
 
@@ -372,8 +374,14 @@ function setupIframeLoadHandler() {
     statusIndicator.classList.remove('status-active');
     statusIndicator.classList.add('status-inactive');
 
-    vdoFrame.onload = function () {
+    // Use dedicated event listeners instead of the iframe onload/onerror
+    // properties so another script cannot replace the lifecycle handlers.
+    if (iframeLoadHandler) vdoFrame.removeEventListener('load', iframeLoadHandler);
+    if (iframeErrorHandler) vdoFrame.removeEventListener('error', iframeErrorHandler);
+
+    iframeLoadHandler = function () {
         if (attempt !== connectionAttempt) return;
+        iframeLoadHandler = null;
         isIframeLoaded = true;
         connectionState.iframeLoaded = true;
         injectMobileVdoStyles();
@@ -393,7 +401,7 @@ function setupIframeLoadHandler() {
             markSessionReady('استودیو بارگذاری شد؛ در انتظار اتصال بیننده…');
         }
 
-        // No viewer is a normal state, not a publisher connection failure.
+        // Viewer presence is tracked separately and never gates iframe readiness.
         viewerStatusTimer = setTimeout(() => {
             if (attempt === connectionAttempt && connectedViewerPeers.size === 0) {
                 setViewerConnectionStatus('disconnected');
@@ -401,11 +409,15 @@ function setupIframeLoadHandler() {
         }, 2500);
     };
 
-    vdoFrame.onerror = function () {
+    iframeErrorHandler = function () {
         if (attempt !== connectionAttempt) return;
+        iframeErrorHandler = null;
         setViewerConnectionStatus('unknown');
         setConnectionFailure('IFRAME_LOAD_ERROR', 'بارگذاری سند استودیو با خطا مواجه شد.');
     };
+
+    vdoFrame.addEventListener('load', iframeLoadHandler, { once: true });
+    vdoFrame.addEventListener('error', iframeErrorHandler, { once: true });
 
     connectionTimers.iframe = setTimeout(() => {
         if (attempt === connectionAttempt && !connectionState.iframeLoaded) {
@@ -481,8 +493,10 @@ stopCallBtn.addEventListener('click', () => {
         clearViewerStatusTimer();
         connectedViewerPeers.clear();
         connectionAttempt++;
-        vdoFrame.onload = null;
-        vdoFrame.onerror = null;
+        if (iframeLoadHandler) vdoFrame.removeEventListener('load', iframeLoadHandler);
+        if (iframeErrorHandler) vdoFrame.removeEventListener('error', iframeErrorHandler);
+        iframeLoadHandler = null;
+        iframeErrorHandler = null;
         vdoFrame.src = '';
         obsLink.value = '';
         inviteLink.value = '';
