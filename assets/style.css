@@ -134,6 +134,20 @@
             --text-light: #1e293b;
             --shadow-dark: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
             --shadow-light: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+            /* Shared Toggle Switch design tokens — Dark Mode defaults */
+            --toggle-width: 52px;
+            --toggle-height: 29px;
+            --toggle-thumb-size: 23px;
+            --toggle-inset: 3px;
+            --toggle-motion: 200ms;
+            --toggle-track-off: #334155;
+            --toggle-track-on: #00AFC8;
+            --toggle-track-border: #64748B;
+            --toggle-thumb: #FFFFFF;
+            --toggle-focus-ring: #38BDF8;
+            --toggle-thumb-shadow: 0 0 0 1px var(--toggle-track-border), 0 1px 3px rgba(15, 23, 42, 0.28);
+            --toggle-thumb-shadow-on: 0 0 0 1px var(--toggle-track-border), 0 1px 4px rgba(15, 23, 42, 0.22);
         }
         * {
             box-sizing: border-box;
@@ -154,6 +168,14 @@
         body.light-mode {
             background: var(--light-bg);
             color: var(--text-light);
+        }
+        body.light-mode {
+            --toggle-track-off: #CBD5E1;
+            --toggle-track-on: #008DA8;
+            --toggle-track-border: #64748B;
+            --toggle-focus-ring: #0284C7;
+            --toggle-thumb-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+            --toggle-thumb-shadow-on: 0 1px 4px rgba(15, 23, 42, 0.16);
         }
         .container {
             max-width: 1200px;
@@ -488,72 +510,99 @@
             background: rgb(40, 38, 41);
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
-        /* هر آیتم: متن چپ، سوئیچ راست */
-        .toggle-group  {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            padding: 0.75rem 1rem;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-        }
-        body.light-mode .toggle-group {
-            background: rgba(0, 0, 0, 0.05);
-        }
-        .toggle-label {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 500;
-        }
+        /* Shared Toggle Switch component */
         .toggle-switch {
             position: relative;
-            width: 48px;
-            height: 23px;
-            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: var(--toggle-width);
+            height: 44px;
+            flex: 0 0 var(--toggle-width);
             cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
         }
         .toggle-switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
             position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            opacity: 0;
+            cursor: pointer;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            appearance: none;
+        }
+        .toggle-switch input:focus {
+            outline: none;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
         }
         .toggle-slider {
             position: absolute;
-            cursor: pointer;
-            top: 0;
+            top: calc((44px - var(--toggle-height)) / 2);
             right: 0;
-            bottom: 0;
+            bottom: calc((44px - var(--toggle-height)) / 2);
             left: 0;
-            background-color: #475569;
-            transition: 0.4s;
-            border-radius: 28px;
+            border-radius: 999px;
+            background-color: var(--toggle-track-off);
+            box-shadow: inset 0 0 0 1px var(--toggle-track-border);
+            transition: background-color var(--toggle-motion) ease, filter var(--toggle-motion) ease;
+            pointer-events: none;
         }
-        .toggle-slider:before {
+        .toggle-slider::before {
             position: absolute;
+            top: var(--toggle-inset);
+            right: var(--toggle-inset);
+            width: var(--toggle-thumb-size);
+            height: var(--toggle-thumb-size);
             content: "";
-            height: 21px;
-            width: 21px;
-            right: 1px;
-            bottom: 1px;
-            background-color: #5ef7ff;
-            box-shadow: 0 0 0 1px #1fddff71;
-            transition: 0.4s;
             border-radius: 50%;
+            background-color: var(--toggle-thumb);
+            box-shadow: var(--toggle-thumb-shadow);
+            transform: translateX(0);
+            transition: transform var(--toggle-motion) ease, box-shadow var(--toggle-motion) ease;
         }
-        input:checked + .toggle-slider {
-            background-color: #be6eff;
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: var(--toggle-track-on);
         }
-        input:checked + .toggle-slider:before {
+        .toggle-switch input:checked + .toggle-slider::before {
             transform: translateX(-23px);
-            background-color: #00f2ff;
-            box-shadow: 0 0 00 3px #5dffe47e;            
+            box-shadow: var(--toggle-thumb-shadow-on);
         }
-        
+        .toggle-switch input:focus-visible + .toggle-slider {
+            outline: 3px solid var(--toggle-focus-ring);
+            outline-offset: 3px;
+        }
+        .toggle-switch input:disabled {
+            cursor: not-allowed;
+        }
+        .toggle-switch input:disabled + .toggle-slider {
+            opacity: 0.48;
+            box-shadow: none;
+        }
+        @media (hover: hover) {
+            .toggle-switch input:not(:disabled):hover + .toggle-slider {
+                filter: brightness(1.1);
+            }
+        }
+        .toggle-switch input:active + .toggle-slider::before {
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.3);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .toggle-switch,
+            .toggle-slider,
+            .toggle-slider::before {
+                transition-duration: 0.01ms;
+            }
+        }
+
         .advanced-toggle {
             width: 100%;
             justify-content: space-between;
@@ -568,10 +617,25 @@
         }
         /* استایل یکنواخت برای تگ‌های داخل پنل پیشرفته */
         #advancedSettingsPanel .toggle-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            min-height: 44px;
             background: transparent;
             border: none;
             padding: 0;
-            gap: 0;
+            gap: 12px;
+        }
+
+        #advancedSettingsPanel .toggle-group .toggle-label {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #advancedSettingsPanel .toggle-group .toggle-switch {
+            flex: 0 0 52px;
+            margin-inline-start: auto;
         }
 
 
