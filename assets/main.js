@@ -252,16 +252,14 @@ let isIframeLoaded = false;
 let isMuted = false;
 let connectionState = {
     iframeLoaded: false,
-    roomJoined: false,
     sessionReady: false,
     connectionFailed: false
 };
-let connectionTimers = { iframe: null, room: null };
+let connectionTimers = { iframe: null };
 let connectionAttempt = 0;
 let iframeLoadHandler = null;
 let iframeErrorHandler = null;
 const connectedViewerPeers = new Set();
-let viewerStatusTimer = null;
 
 function setViewerConnectionStatus(state) {
     const status = document.getElementById('viewerConnectionStatus');
@@ -277,27 +275,18 @@ function setViewerConnectionStatus(state) {
     label.textContent = labels[state] || labels.unknown;
 }
 
-function clearViewerStatusTimer() {
-    if (viewerStatusTimer) clearTimeout(viewerStatusTimer);
-    viewerStatusTimer = null;
-}
-
 function updateViewerConnectionStatus() {
-    clearViewerStatusTimer();
     setViewerConnectionStatus(connectedViewerPeers.size > 0 ? 'connected' : 'disconnected');
 }
 
 function resetViewerConnectionStatus() {
-    clearViewerStatusTimer();
     connectedViewerPeers.clear();
-    setViewerConnectionStatus('unknown');
+    setViewerConnectionStatus('disconnected');
 }
 
 function markSessionReady(message) {
     if (connectionState.connectionFailed) return;
     connectionState.sessionReady = true;
-    if (connectionTimers.room) clearTimeout(connectionTimers.room);
-    connectionTimers.room = null;
     loadingOverlay.classList.add('hidden');
     errorMessage.classList.add('hidden');
     statusIndicator.classList.remove('status-inactive');
@@ -310,7 +299,7 @@ function clearConnectionTimers() {
     Object.values(connectionTimers).forEach(timer => {
         if (timer) clearTimeout(timer);
     });
-    connectionTimers = { iframe: null, room: null };
+    connectionTimers = { iframe: null };
 }
 
 function setLoadingStatus(message) {
@@ -366,7 +355,7 @@ function setupIframeLoadHandler() {
     const attempt = ++connectionAttempt;
     clearConnectionTimers();
     resetViewerConnectionStatus();
-    connectionState = { iframeLoaded: false, roomJoined: false, sessionReady: false, connectionFailed: false };
+    connectionState = { iframeLoaded: false, sessionReady: false, connectionFailed: false };
     isIframeLoaded = false;
     loadingOverlay.classList.remove('hidden');
     errorMessage.classList.add('hidden');
@@ -389,24 +378,13 @@ function setupIframeLoadHandler() {
         connectionTimers.iframe = null;
 
         if (isConference) {
-            setLoadingStatus('سرویس بارگذاری شد؛ در حال ورود به اتاق…');
-            if (!connectionState.roomJoined) {
-                connectionTimers.room = setTimeout(() => {
-                    if (attempt === connectionAttempt && !connectionState.roomJoined) {
-                        setConnectionFailure('ROOM_JOIN_TIMEOUT', 'ورود به اتاق در زمان مقرر تأیید نشد.');
-                    }
-                }, 30000);
-            }
+            markSessionReady('اتاق آماده است؛ در انتظار ورود مهمان…');
         } else {
-            markSessionReady('استودیو بارگذاری شد؛ در انتظار اتصال بیننده…');
+            markSessionReady('استودیو آماده است.');
         }
 
-        // Viewer presence is tracked separately and never gates iframe readiness.
-        viewerStatusTimer = setTimeout(() => {
-            if (attempt === connectionAttempt && connectedViewerPeers.size === 0) {
-                setViewerConnectionStatus('disconnected');
-            }
-        }, 2500);
+        // Viewer presence is informational only; it never gates session readiness.
+        updateViewerConnectionStatus();
     };
 
     iframeErrorHandler = function () {
@@ -490,7 +468,6 @@ startCallBtn.addEventListener('click', () => {
 stopCallBtn.addEventListener('click', () => {
     try {
         clearConnectionTimers();
-        clearViewerStatusTimer();
         connectedViewerPeers.clear();
         connectionAttempt++;
         if (iframeLoadHandler) vdoFrame.removeEventListener('load', iframeLoadHandler);
@@ -520,7 +497,7 @@ stopCallBtn.addEventListener('click', () => {
         baseIframeUrl = '';
         isIframeLoaded = false;
         connectionState = {
-            iframeLoaded: false, roomJoined: false, sessionReady: false, connectionFailed: false
+            iframeLoaded: false, sessionReady: false, connectionFailed: false
         };
         isMuted = false;
         selfviewCheckbox.checked = false;
@@ -662,14 +639,6 @@ window.addEventListener('message', (event) => {
         if (!data || typeof data !== 'object') return;
         if (typeof data.action === 'string') {
             switch (data.action) {
-                case 'joining-room':
-                    setLoadingStatus('در حال ورود به اتاق…');
-                    break;
-                case 'guest-connected':
-                case 'director-connected':
-                    connectionState.roomJoined = true;
-                    markSessionReady('ورود به اتاق تأیید شد؛ استودیو آماده است.');
-                    break;
                 case 'push-connection':
                     // The local iframe is the publisher (?push=...). Track
                     // its outgoing peer links to know whether a viewer is connected.
