@@ -104,15 +104,6 @@ features.forEach((feature, index) => {
     featuresContainer.appendChild(card);
 });
 
-// Toggle Animation
-document.querySelectorAll('.toggle-switch input').forEach(toggle => {
-    toggle.addEventListener('change', (e) => {
-        const slider = e.target.nextElementSibling;
-        if (slider) slider.style.transform = e.target.checked ? 'translateX(-2px)' : 'translateX(0)';
-    });
-});
-
-
 // Independent, accessible link-card accordions.
 document.querySelectorAll('.link-card-help-trigger[aria-controls]').forEach(trigger => {
     trigger.addEventListener('click', () => {
@@ -216,8 +207,6 @@ conferenceCheckbox.addEventListener('change', () => {
     selfviewCheckbox.disabled = !conferenceCheckbox.checked;
     if (!conferenceCheckbox.checked) {
         selfviewCheckbox.checked = false;
-        const slider = selfviewCheckbox.nextElementSibling;
-        if (slider) slider.style.transform = 'translateX(0)';
     }
 });
 
@@ -448,8 +437,6 @@ function updateCallLinks(changedElement, isStart = false) {
             baseInviteUrl = '';
             inviteSection.classList.add('hidden');
             selfviewCheckbox.checked = false;
-            const slider = selfviewCheckbox.nextElementSibling;
-            if (slider) slider.style.transform = 'translateX(0)';
         }
         loadingOverlay.classList.remove('hidden');
         setupIframeLoadHandler();
@@ -528,8 +515,6 @@ stopCallBtn.addEventListener('click', () => {
         isMuted = false;
         selfviewCheckbox.checked = false;
         selfviewCheckbox.disabled = true;
-        const slider = selfviewCheckbox.nextElementSibling;
-        if (slider) slider.style.transform = 'translateX(0)';
     } catch (error) {
         console.error('خطا در توقف تماس:', error);
     }
