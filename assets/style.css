@@ -143,10 +143,11 @@
             --toggle-motion: 200ms;
             --toggle-track-off: #334155;
             --toggle-track-on: #00AFC8;
+            --toggle-track-border: #64748B;
             --toggle-thumb: #FFFFFF;
             --toggle-focus-ring: #38BDF8;
-            --toggle-thumb-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
-            --toggle-thumb-shadow-on: 0 1px 4px rgba(15, 23, 42, 0.22);
+            --toggle-thumb-shadow: 0 0 0 1px var(--toggle-track-border), 0 1px 3px rgba(15, 23, 42, 0.28);
+            --toggle-thumb-shadow-on: 0 0 0 1px var(--toggle-track-border), 0 1px 4px rgba(15, 23, 42, 0.22);
         }
         * {
             box-sizing: border-box;
@@ -171,6 +172,7 @@
         body.light-mode {
             --toggle-track-off: #CBD5E1;
             --toggle-track-on: #008DA8;
+            --toggle-track-border: #64748B;
             --toggle-focus-ring: #0284C7;
             --toggle-thumb-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
             --toggle-thumb-shadow-on: 0 1px 4px rgba(15, 23, 42, 0.16);
@@ -550,7 +552,7 @@
             left: 0;
             border-radius: 999px;
             background-color: var(--toggle-track-off);
-            box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+            box-shadow: inset 0 0 0 1px var(--toggle-track-border);
             transition: background-color var(--toggle-motion) ease, filter var(--toggle-motion) ease;
             pointer-events: none;
         }
