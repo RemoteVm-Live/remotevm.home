@@ -264,24 +264,42 @@
                     </div>
 
                     <!-- OBS & Invite Links -->
-                    <section id="obsSection" class="link-section hidden mb-6">
-                        <label for="obsLink" class="form-label">لینک OBS:</label>
-                        <div class="link-input-group flex gap-2">
-                            <input type="text" id="obsLink" class="link-input flex-1" readonly>
-                            <button id="copyLinkBtn" class="btn btn-neutral"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+                    <section id="obsSection" class="link-section link-card hidden mb-4" aria-labelledby="obsLinkTitle">
+                        <div class="link-card-heading">
+                            <div>
+                                <h3 id="obsLinkTitle" class="link-card-title">لینک OBS</h3>
+                                <p class="link-card-help">این لینک را در OBS از مسیر Sources → + → Browser وارد کنید.</p>
+                            </div>
+                            <span class="link-card-tag">OBS</span>
                         </div>
-                        <p id="copyMessage" class="message success hidden text-green-400 text-sm mt-1"></p>
-                        <p id="errorMessage" class="message error hidden text-red-400 text-sm mt-1"></p>
+                        <div class="link-input-group">
+                            <input type="text" id="obsLink" class="link-input" readonly dir="ltr" aria-label="آدرس لینک OBS">
+                            <button id="copyLinkBtn" class="link-copy-btn" type="button" aria-label="کپی لینک OBS">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+                                <span>کپی لینک</span>
+                            </button>
+                        </div>
+                        <p id="copyMessage" class="message success hidden" role="status" aria-live="polite"></p>
+                        <p id="errorMessage" class="message error hidden" role="alert"></p>
                     </section>
 
-                    <section id="inviteSection" class="link-section hidden">
-                        <label for="inviteLink" class="form-label">لینک دعوت:</label>
-                        <div class="link-input-group flex gap-2">
-                            <input type="text" id="inviteLink" class="link-input flex-1" readonly>
-                            <button id="copyInviteBtn" class="btn btn-neutral"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+                    <section id="inviteSection" class="link-section link-card hidden" aria-labelledby="inviteLinkTitle">
+                        <div class="link-card-heading">
+                            <div>
+                                <h3 id="inviteLinkTitle" class="link-card-title">لینک دعوت</h3>
+                                <p class="link-card-help">این لینک را برای ورود مهمان به اتاق برای او ارسال کنید.</p>
+                            </div>
+                            <span class="link-card-tag">مهمان</span>
                         </div>
-                        <p id="copyInviteMessage" class="message success hidden text-green-400 text-sm mt-1"></p>
-                        <p id="errorInviteMessage" class="message error hidden text-red-400 text-sm mt-1"></p>
+                        <div class="link-input-group">
+                            <input type="text" id="inviteLink" class="link-input" readonly dir="ltr" aria-label="آدرس لینک دعوت">
+                            <button id="copyInviteBtn" class="link-copy-btn" type="button" aria-label="کپی لینک دعوت">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5v9a2 2 0 0 0 2 2h3"/></svg>
+                                <span>کپی لینک</span>
+                            </button>
+                        </div>
+                        <p id="copyInviteMessage" class="message success hidden" role="status" aria-live="polite"></p>
+                        <p id="errorInviteMessage" class="message error hidden" role="alert"></p>
                     </section>
                 </div>
             </section>
