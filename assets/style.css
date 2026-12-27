@@ -1231,3 +1231,115 @@ body.light-mode #mobileMenu a:hover {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* Minimal OBS and guest-invite link cards */
+.link-card {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--border-dark);
+    border-radius: 14px;
+    background: var(--card-bg-dark);
+    text-align: right;
+}
+body.light-mode .link-card {
+    border-color: var(--border-light);
+    background: var(--card-bg-light);
+}
+.link-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+}
+.link-card-title {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 0.98rem;
+    font-weight: 700;
+}
+body.light-mode .link-card-title { color: var(--text-light); }
+.link-card-help {
+    margin: 0.3rem 0 0;
+    color: var(--text-muted, #94a3b8);
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+.link-card-tag {
+    flex: 0 0 auto;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border-dark);
+    border-radius: 999px;
+    color: var(--text-muted, #94a3b8);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+body.light-mode .link-card-tag { border-color: var(--border-light); }
+.link-card .link-input-group {
+    display: flex;
+    align-items: stretch;
+    gap: 0.55rem;
+    margin: 0;
+}
+.link-card .link-input {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.65rem 0.8rem;
+    border-color: var(--border-dark);
+    border-radius: 9px;
+    direction: ltr;
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+body.light-mode .link-card .link-input { border-color: var(--border-light); }
+.link-copy-btn {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 112px;
+    min-height: 44px;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--border-dark);
+    border-radius: 9px;
+    background: rgba(99, 102, 241, 0.12);
+    color: var(--text-dark);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+body.light-mode .link-copy-btn {
+    border-color: var(--border-light);
+    color: var(--text-light);
+}
+.link-copy-btn:hover {
+    border-color: var(--primary, #667eea);
+    background: rgba(99, 102, 241, 0.2);
+}
+.link-copy-btn:active { transform: translateY(1px); }
+.link-copy-btn:focus-visible {
+    outline: 2px solid var(--primary, #667eea);
+    outline-offset: 2px;
+}
+.link-copy-btn .ui-icon { width: 17px; height: 17px; margin: 0; }
+.link-card .message {
+    margin: 0.55rem 0 0;
+    padding: 0.45rem 0.6rem;
+    border-radius: 7px;
+    font-size: 0.8rem;
+}
+@media (max-width: 520px) {
+    .link-card { padding: 0.85rem; }
+    .link-card .link-input-group { flex-direction: column; }
+    .link-card .link-copy-btn { width: 100%; }
+    .link-card .link-input { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .link-copy-btn { transition: none; }
+}
