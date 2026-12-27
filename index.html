@@ -169,7 +169,7 @@
 
                         <div class="flex items-center gap-3 w-full max-w-xs justify-between">
                             <label for="conferenceCheckbox" class="toggle-label flex items-center gap-2 cursor-pointer text-sm md:text-base">
-                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></svg> <span>حالت کنفرانس</span>
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></svg> <span id="conferenceModeLabel">انتقال تصویر</span>
                             </label>
                             <label class="toggle-switch">
                                 <input type="checkbox" id="conferenceCheckbox">
@@ -263,43 +263,49 @@
                         <span id="viewerConnectionLabel">Checking connection…</span>
                     </div>
 
-                    <!-- OBS & Invite Links -->
+                    <!-- OBS & Invite Link Accordions -->
                     <section id="obsSection" class="link-section link-card hidden mb-4" aria-labelledby="obsLinkTitle">
-                        <div class="link-card-heading">
-                            <div>
-                                <h3 id="obsLinkTitle" class="link-card-title">لینک OBS</h3>
-                                <p class="link-card-help">این لینک را در OBS از مسیر Sources → + → Browser وارد کنید.</p>
+                        <button id="obsAccordionToggle" class="link-card-trigger" type="button" aria-expanded="false" aria-controls="obsLinkPanel">
+                            <span id="obsLinkTitle" class="link-card-title">لینک مشاهده تصویر</span>
+                            <svg class="ui-icon link-card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg>
+                        </button>
+                        <div id="obsLinkPanel" class="link-card-panel" aria-hidden="true">
+                            <div class="link-card-panel-inner">
+                                <p class="link-card-help">این لینک را برای افرادی که می‌خواهند تصویر شما را مشاهده کنند ارسال کنید.</p>
+                                <p class="link-card-help">برای نمایش تصویر در OBS Studio، این لینک را به‌عنوان Browser Source وارد کنید.</p>
+                                <p class="link-card-help link-card-path" dir="ltr">Sources → + → Browser → URL</p>
+                                <div class="link-input-group">
+                                    <input type="text" id="obsLink" class="link-input" readonly dir="ltr" aria-label="آدرس لینک مشاهده تصویر">
+                                    <button id="copyLinkBtn" class="link-copy-btn" type="button" aria-label="کپی لینک مشاهده تصویر">
+                                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+                                        <span>کپی لینک</span>
+                                    </button>
+                                </div>
+                                <p id="copyMessage" class="message success hidden" role="status" aria-live="polite"></p>
+                                <p id="errorMessage" class="message error hidden" role="alert"></p>
                             </div>
-                            <span class="link-card-tag">OBS</span>
                         </div>
-                        <div class="link-input-group">
-                            <input type="text" id="obsLink" class="link-input" readonly dir="ltr" aria-label="آدرس لینک OBS">
-                            <button id="copyLinkBtn" class="link-copy-btn" type="button" aria-label="کپی لینک OBS">
-                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
-                                <span>کپی لینک</span>
-                            </button>
-                        </div>
-                        <p id="copyMessage" class="message success hidden" role="status" aria-live="polite"></p>
-                        <p id="errorMessage" class="message error hidden" role="alert"></p>
                     </section>
 
                     <section id="inviteSection" class="link-section link-card hidden" aria-labelledby="inviteLinkTitle">
-                        <div class="link-card-heading">
-                            <div>
-                                <h3 id="inviteLinkTitle" class="link-card-title">لینک دعوت</h3>
-                                <p class="link-card-help">این لینک را برای ورود مهمان به اتاق برای او ارسال کنید.</p>
+                        <button id="inviteAccordionToggle" class="link-card-trigger" type="button" aria-expanded="false" aria-controls="inviteLinkPanel">
+                            <span id="inviteLinkTitle" class="link-card-title">دعوت از مهمان</span>
+                            <svg class="ui-icon link-card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg>
+                        </button>
+                        <div id="inviteLinkPanel" class="link-card-panel" aria-hidden="true">
+                            <div class="link-card-panel-inner">
+                                <p class="link-card-help">این لینک را برای مهمان ارسال کنید تا آن را در مرورگر کامپیوتر یا موبایل خود باز کند و وارد اتاق کنفرانس شود.</p>
+                                <div class="link-input-group">
+                                    <input type="text" id="inviteLink" class="link-input" readonly dir="ltr" aria-label="آدرس لینک دعوت مهمان">
+                                    <button id="copyInviteBtn" class="link-copy-btn" type="button" aria-label="کپی لینک دعوت مهمان">
+                                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5v9a2 2 0 0 0 2 2h3"/></svg>
+                                        <span>کپی لینک</span>
+                                    </button>
+                                </div>
+                                <p id="copyInviteMessage" class="message success hidden" role="status" aria-live="polite"></p>
+                                <p id="errorInviteMessage" class="message error hidden" role="alert"></p>
                             </div>
-                            <span class="link-card-tag">مهمان</span>
                         </div>
-                        <div class="link-input-group">
-                            <input type="text" id="inviteLink" class="link-input" readonly dir="ltr" aria-label="آدرس لینک دعوت">
-                            <button id="copyInviteBtn" class="link-copy-btn" type="button" aria-label="کپی لینک دعوت">
-                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5v9a2 2 0 0 0 2 2h3"/></svg>
-                                <span>کپی لینک</span>
-                            </button>
-                        </div>
-                        <p id="copyInviteMessage" class="message success hidden" role="status" aria-live="polite"></p>
-                        <p id="errorInviteMessage" class="message error hidden" role="alert"></p>
                     </section>
                 </div>
             </section>
