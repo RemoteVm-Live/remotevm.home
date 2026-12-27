@@ -303,6 +303,37 @@ function evaluateMediaConnection() {
     console.info('[RemoteVM call] MEDIA_CONNECTED', connectionState);
 }
 
+function injectMobileVdoStyles() {
+    // VDO.Ninja's IFrame API supports the { style: CSS } postMessage command.
+    // Keep the CSS media-query based so rotation and viewport changes are handled
+    // inside the iframe without reloading the session.
+    const mobileStyles = `
+        @media (max-width: 768px) {
+            html {
+                zoom: 0.88 !important;
+            }
+        }
+
+        @media (max-width: 768px) and (orientation: landscape) {
+            html {
+                zoom: 0.78 !important;
+            }
+        }
+    `;
+
+    try {
+        if (vdoFrame.contentWindow) {
+            vdoFrame.contentWindow.postMessage(
+                { style: mobileStyles },
+                VIDEO_SERVER_ORIGIN
+            );
+        }
+    } catch (error) {
+        // Styling is progressive enhancement; never interrupt call setup.
+        console.warn('[RemoteVM call] Mobile iframe styling could not be applied:', error);
+    }
+}
+
 function setupIframeLoadHandler() {
     const attempt = ++connectionAttempt;
     clearConnectionTimers();
@@ -325,6 +356,7 @@ function setupIframeLoadHandler() {
         if (attempt !== connectionAttempt) return;
         isIframeLoaded = true;
         connectionState.iframeLoaded = true;
+        injectMobileVdoStyles();
         setLoadingStatus('سرویس بارگذاری شد؛ در حال ورود به اتاق…');
         if (connectionTimers.iframe) clearTimeout(connectionTimers.iframe);
         connectionTimers.iframe = null;
