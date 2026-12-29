@@ -161,7 +161,7 @@
             scroll-padding-top: 80px;
         }
         body {
-            font-family: 'Vazirmatn UI FD', sans-serif;
+            font-family: 'Vazirmatn', sans-serif;
             background: var(--dark-bg);
             color: var(--text-dark);
             margin: 0;
