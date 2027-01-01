@@ -19,12 +19,17 @@
 
     <title>RemoteVM - استودیو انتقال تصویر</title>
 
-    <!-- ArvanCloud CDN -->
+    <!-- ArvanCloud font: load after the initial page styles so fallback text renders immediately. -->
     <link rel="preconnect" href="https://lib.arvancloud.ir" crossorigin>
     <link
         rel="stylesheet"
         href="https://lib.arvancloud.ir/vazir-font/33.003/UI-Farsi-Digits/Vazirmatn-UI-FD-font-face.css"
+        media="print"
+        onload="this.media='all'"
     >
+    <noscript>
+        <link rel="stylesheet" href="https://lib.arvancloud.ir/vazir-font/33.003/UI-Farsi-Digits/Vazirmatn-UI-FD-font-face.css">
+    </noscript>
 
     <!-- Local styles -->
     <link rel="stylesheet" href="./assets/style.css">
