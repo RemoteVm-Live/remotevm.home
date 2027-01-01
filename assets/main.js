@@ -67,13 +67,7 @@ if (menuToggle && mobileMenu && closeMenuBtn && menuOverlay) {
 // Hide Overlay
 document.getElementById('overlay')?.classList.add('hidden');
 
-// Scroll Reveal
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('revealed');
-    });
-});
-document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+// Scroll-reveal elements stay visible by default; rendering does not depend on observer startup.
 
 // Features
 const features = [
